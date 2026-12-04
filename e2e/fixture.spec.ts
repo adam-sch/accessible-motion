@@ -14,8 +14,8 @@ interface Probes {
 /**
  * Records, from the very first byte of the page:
  * - the cumulative layout shift score, and
- * - any element that is made transparent while it is on screen, which is
- *   what a "flash" of server-rendered content looks like.
+ * - any element that is painted visible on screen and later painted
+ *   transparent, which is what a "flash" of server-rendered content is.
  */
 async function installProbes(page: Page) {
   await page.addInitScript(() => {
@@ -31,14 +31,25 @@ async function installProbes(page: Page) {
       }
     }).observe({ type: 'layout-shift', buffered: true });
 
-    new MutationObserver((records) => {
-      for (const { target } of records) {
-        if (!(target instanceof HTMLElement) || target.style.opacity !== '0') continue;
-        if (target.getBoundingClientRect().top < window.innerHeight) {
-          probes.hiddenWhileOnScreen.push(target.textContent.trim().slice(0, 40));
+    // Sample what is actually painted: once per frame, note every on-screen
+    // element that has been fully visible, and flag it if a later frame shows
+    // it transparent. Style changes that are undone within the same frame
+    // (ScrollTrigger measuring during a refresh) are never painted, so they
+    // don't count.
+    const seenVisible = new WeakSet<Element>();
+    const sample = () => {
+      for (const el of document.querySelectorAll('main *')) {
+        const { top, bottom } = el.getBoundingClientRect();
+        if (bottom <= 0 || top >= window.innerHeight) continue;
+        const { opacity } = getComputedStyle(el);
+        if (opacity === '1') seenVisible.add(el);
+        else if (opacity === '0' && seenVisible.has(el)) {
+          probes.hiddenWhileOnScreen.push(el.textContent.trim().slice(0, 40));
         }
       }
-    }).observe(document, { attributes: true, attributeFilter: ['style'], subtree: true });
+      requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
   });
 }
 
@@ -71,6 +82,12 @@ test.describe('server-rendered fixture page', () => {
 
     test('animates content below the fold without a flash or layout shift', async ({ page }) => {
       await installProbes(page);
+      // Hold the app script back, as a real network would, so the
+      // server-rendered page is painted before hydration.
+      await page.route('**/assets/*.js', async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        await route.continue();
+      });
       await openHydrated(page);
 
       // Content on screen at load is left alone...
