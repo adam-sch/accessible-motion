@@ -53,7 +53,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build --quiet",
     "build:fixture": "node scripts/build-fixture.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
