@@ -16,10 +16,11 @@ pnpm storybook        # Storybook on http://localhost:6006
 pnpm check            # typecheck, lint, format check, unit + Storybook tests, build
 ```
 
-End-to-end tests run in Playwright against a small server-rendered fixture page:
+End-to-end tests run in Playwright against the built Storybook and a small server-rendered fixture page:
 
 ```sh
 pnpm exec playwright install chromium   # first run only
+pnpm build-storybook
 pnpm build:fixture
 pnpm e2e
 ```
