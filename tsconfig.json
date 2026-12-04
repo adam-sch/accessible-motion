@@ -17,7 +17,11 @@
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+
+    "paths": {
+      "accessible-motion": ["./src/index.ts"]
+    }
   },
   "include": ["src", "test", ".storybook/**/*", "e2e", "fixtures", "scripts", "*.ts"]
 }

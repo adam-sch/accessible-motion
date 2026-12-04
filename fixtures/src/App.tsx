@@ -1,3 +1,4 @@
+import { Reveal, Stagger } from 'accessible-motion';
 import { useEffect } from 'react';
 
 // Sample content for a fictional company. None of these names, figures or
@@ -45,14 +46,17 @@ export function App() {
 
       <main>
         <section className="hero" aria-labelledby="hero-title">
-          <h1 id="hero-title">Internal tools without the ticket queue</h1>
-          <p className="lede">
-            Acme Cloud gives operations teams a place to build the forms, dashboards and approval
-            flows they need, on infrastructure your engineers already trust.
-          </p>
-          <a className="button" href="#get-started">
-            Start a free trial
-          </a>
+          {/* On screen at load, so it is left as server-rendered: no flash. */}
+          <Reveal data-testid="hero">
+            <h1 id="hero-title">Internal tools without the ticket queue</h1>
+            <p className="lede">
+              Acme Cloud gives operations teams a place to build the forms, dashboards and approval
+              flows they need, on infrastructure your engineers already trust.
+            </p>
+            <a className="button" href="#get-started">
+              Start a free trial
+            </a>
+          </Reveal>
         </section>
 
         <section className="stats band" aria-labelledby="stats-title">
@@ -76,31 +80,35 @@ export function App() {
 
         <section className="features" aria-labelledby="features-title">
           <h2 id="features-title">Everything a platform team asks for</h2>
-          <ul className="feature-grid">
+          <Stagger as="ul" className="feature-grid" data-testid="features">
             {features.map((feature) => (
               <li key={feature.title} className="card">
                 <h3>{feature.title}</h3>
                 <p>{feature.body}</p>
               </li>
             ))}
-          </ul>
+          </Stagger>
         </section>
 
         <section className="story band" aria-labelledby="story-title">
-          <h2 id="story-title">Built for the second year, not just the first week</h2>
-          <p>
-            Tools that start as a spreadsheet tend to end up running a business process. Acme Cloud
-            keeps versions of every form and workflow, so changing one never breaks the requests
-            already in flight.
-          </p>
+          <Reveal>
+            <h2 id="story-title">Built for the second year, not just the first week</h2>
+            <p>
+              Tools that start as a spreadsheet tend to end up running a business process. Acme
+              Cloud keeps versions of every form and workflow, so changing one never breaks the
+              requests already in flight.
+            </p>
+          </Reveal>
         </section>
 
         <section className="cta" id="get-started" aria-labelledby="cta-title">
-          <h2 id="cta-title">Try it with your team</h2>
-          <p>Fourteen days, no card required.</p>
-          <a className="button" href="#hero-title">
-            Start a free trial
-          </a>
+          <Reveal direction="none">
+            <h2 id="cta-title">Try it with your team</h2>
+            <p>Fourteen days, no card required.</p>
+            <a className="button" href="#hero-title">
+              Start a free trial
+            </a>
+          </Reveal>
         </section>
       </main>
 
