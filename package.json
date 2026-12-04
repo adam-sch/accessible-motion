@@ -1,0 +1,65 @@
+{
+  "name": "accessible-motion",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Accessible, server-safe GSAP animation components for React marketing sites.",
+  "keywords": [
+    "react",
+    "gsap",
+    "scrolltrigger",
+    "animation",
+    "accessibility",
+    "reduced-motion",
+    "ssr"
+  ],
+  "license": "MIT",
+  "author": "Adam Schlabach",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adam-sch/accessible-motion.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "peerDependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.13.0",
+    "react": "^19.0.0"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit"
+  },
+  "devDependencies": {
+    "@gsap/react": "2.1.2",
+    "@types/node": "^22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "gsap": "3.15.1",
+    "publint": "0.3.25",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsdown": "0.23.8",
+    "typescript": "~6.0.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
