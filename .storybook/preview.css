@@ -69,3 +69,25 @@ a {
   padding: 0;
   list-style: none;
 }
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stat dt {
+  color: var(--am-muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--am-accent);
+}
