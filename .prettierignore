@@ -1,0 +1,7 @@
+dist
+storybook-static
+fixtures/dist
+playwright-report
+test-results
+coverage
+pnpm-lock.yaml
