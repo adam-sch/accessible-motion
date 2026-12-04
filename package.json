@@ -51,12 +51,16 @@
     "test:unit": "vitest run --project unit",
     "test:storybook": "vitest run --project storybook",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build --quiet"
+    "build-storybook": "storybook build --quiet",
+    "build:fixture": "node scripts/build-fixture.ts",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/compat": "2.1.1",
     "@eslint/js": "10.0.1",
     "@gsap/react": "2.1.2",
+    "@playwright/test": "1.63.0",
     "@storybook/addon-a11y": "11.0.2",
     "@storybook/addon-docs": "11.0.2",
     "@storybook/addon-vitest": "11.0.2",

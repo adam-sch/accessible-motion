@@ -16,3 +16,6 @@ test-results/
 !.env.example
 .DS_Store
 *.log
+
+# Built end-to-end fixture
+fixtures/.ssr/
