@@ -43,6 +43,7 @@
   "packageManager": "pnpm@10.28.0",
   "scripts": {
     "build": "tsdown",
+    "size": "size-limit",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -54,7 +55,7 @@
     "build-storybook": "storybook build --quiet",
     "build:fixture": "node scripts/build-fixture.ts",
     "e2e": "playwright test",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build"
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm size"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -62,6 +63,7 @@
     "@eslint/js": "10.0.1",
     "@gsap/react": "2.1.2",
     "@playwright/test": "1.63.0",
+    "@size-limit/preset-small-lib": "14.3.0",
     "@storybook/addon-a11y": "11.0.2",
     "@storybook/addon-docs": "11.0.2",
     "@storybook/addon-vitest": "11.0.2",
@@ -84,6 +86,7 @@
     "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "size-limit": "14.3.0",
     "storybook": "11.0.2",
     "tsdown": "0.23.8",
     "typescript": "~6.0.3",
