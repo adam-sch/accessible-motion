@@ -20,6 +20,11 @@ export default defineConfig({
     projects: [
       {
         plugins: [react()],
+        // Pre-bundle up front; discovering a dependency mid-run reloads the
+        // browser and fails the run on a cold cache, as in CI.
+        optimizeDeps: {
+          include: ['react-dom/server', 'gsap', 'gsap/ScrollTrigger', '@gsap/react'],
+        },
         test: {
           name: 'unit',
           include: ['src/**/*.test.{ts,tsx}'],

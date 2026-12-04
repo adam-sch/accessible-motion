@@ -1,3 +1,2 @@
-// Public entry point. Each component is exported from its own module so that
-// bundlers only include the components, and GSAP plugins, an app imports.
-export {};
+export { Reveal, type RevealElement, type RevealProps } from './Reveal/Reveal';
+export type { InitiallyVisible, RevealDirection } from './internal/use-scroll-reveal';

@@ -19,5 +19,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", ".storybook/**/*", "e2e", "fixtures", "scripts", "*.ts"]
+  "include": ["src", "test", ".storybook/**/*", "e2e", "fixtures", "scripts", "*.ts"]
 }
