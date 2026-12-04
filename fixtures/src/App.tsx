@@ -1,4 +1,4 @@
-import { Reveal, Stagger } from 'accessible-motion';
+import { CountUp, Reveal, Stagger } from 'accessible-motion';
 import { useEffect } from 'react';
 
 // Sample content for a fictional company. None of these names, figures or
@@ -59,25 +59,6 @@ export function App() {
           </Reveal>
         </section>
 
-        <section className="stats band" aria-labelledby="stats-title">
-          <h2 id="stats-title">By the numbers</h2>
-          <p className="sample-note">Sample figures for a fictional company.</p>
-          <dl className="stat-grid">
-            <div className="stat">
-              <dt>Teams onboarded</dt>
-              <dd>1,200+</dd>
-            </div>
-            <div className="stat">
-              <dt>Median setup time</dt>
-              <dd>14 min</dd>
-            </div>
-            <div className="stat">
-              <dt>Uptime last quarter</dt>
-              <dd>99.95%</dd>
-            </div>
-          </dl>
-        </section>
-
         <section className="features" aria-labelledby="features-title">
           <h2 id="features-title">Everything a platform team asks for</h2>
           <Stagger as="ul" className="feature-grid" data-testid="features">
@@ -90,7 +71,32 @@ export function App() {
           </Stagger>
         </section>
 
-        <section className="story band" aria-labelledby="story-title">
+        <section className="stats band" aria-labelledby="stats-title">
+          <h2 id="stats-title">By the numbers</h2>
+          <p className="sample-note">Sample figures for a fictional company.</p>
+          <dl className="stat-grid" data-testid="stats">
+            <div className="stat">
+              <dt>Teams onboarded</dt>
+              <dd>
+                <CountUp value={1200} suffix="+" />
+              </dd>
+            </div>
+            <div className="stat">
+              <dt>Median setup time</dt>
+              <dd>
+                <CountUp value={14} suffix=" min" />
+              </dd>
+            </div>
+            <div className="stat">
+              <dt>Uptime last quarter</dt>
+              <dd>
+                <CountUp value={99.95} from={90} suffix="%" />
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section className="story" aria-labelledby="story-title">
           <Reveal>
             <h2 id="story-title">Built for the second year, not just the first week</h2>
             <p>
