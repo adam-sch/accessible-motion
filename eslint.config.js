@@ -3,6 +3,7 @@ import js from '@eslint/js';
 import prettier from 'eslint-config-prettier/flat';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
+import storybook from 'eslint-plugin-storybook';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -49,6 +50,7 @@ export default defineConfig([
     // supplies the context methods ESLint 10 removed.
     plugins: { 'jsx-a11y': fixupPluginRules(jsxA11y) },
   },
+  storybook.configs['flat/recommended'],
 
   prettier,
 ]);

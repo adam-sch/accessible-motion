@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# accessible-motion
+
+React components for the scroll animations marketing sites ask for, built on
+[GSAP](https://gsap.com) and ScrollTrigger.
+
+Every component follows the same rules:
+
+- **Readable without JavaScript.** Server-rendered HTML is the final state of the
+  animation. Starting states are set on the client, after hydration, so nothing
+  stays hidden if a script fails to load.
+- **A defined reduced-motion behavior.** Each component uses `gsap.matchMedia()`
+  to choose between a full-motion branch and a reduced-motion branch, and swaps
+  between them when the operating system setting changes.
+- **No layout shift.** Only `transform` and `opacity` are animated.
+- **Cleaned up on unmount.** Animations and ScrollTriggers are created inside
+  `useGSAP()` and reverted when the component unmounts.
+
+## Trying reduced motion
+
+Turn on your operating system's reduce-motion setting, or emulate it in Chrome
+DevTools (Rendering → Emulate CSS media feature `prefers-reduced-motion`). The
+stories update without a reload.
+
+All content in these stories is sample content for a fictional company, Acme Cloud.
