@@ -5,6 +5,7 @@ const CI = Boolean(process.env.CI);
 // Fixed, uncommon ports, and never reuse a server that is already running:
 // a stale server from another checkout would test the wrong build.
 export const FIXTURE_URL = 'http://localhost:4791';
+export const STORYBOOK_URL = 'http://localhost:4792';
 
 export default defineConfig({
   testDir: 'e2e',
@@ -22,6 +23,12 @@ export default defineConfig({
       // Requires `pnpm build:fixture` first.
       command: 'pnpm exec vite preview --config fixtures/vite.config.ts',
       url: FIXTURE_URL,
+      reuseExistingServer: false,
+    },
+    {
+      // Requires `pnpm build-storybook` first.
+      command: 'pnpm exec vite preview --outDir storybook-static --port 4792 --strictPort',
+      url: STORYBOOK_URL,
       reuseExistingServer: false,
     },
   ],
