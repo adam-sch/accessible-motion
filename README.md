@@ -2,19 +2,126 @@
 
 [![CI](https://github.com/adam-sch/accessible-motion/actions/workflows/ci.yml/badge.svg)](https://github.com/adam-sch/accessible-motion/actions/workflows/ci.yml)
 
-React components for the scroll animations marketing sites ask for, built on GSAP. Every component renders readable HTML on the server, has a defined reduced-motion behavior, and cleans up after itself.
+React components for the scroll animations marketing sites ask for, built on [GSAP](https://gsap.com) and ScrollTrigger. Every component renders readable HTML on the server, has a defined reduced-motion behavior, and cleans up after itself.
 
-> **Status:** in development. The first components are tracked in [#1](https://github.com/adam-sch/accessible-motion/issues/1).
+## Components
 
-## Development
+| Component | What it does                                                  | With `prefers-reduced-motion: reduce`                              |
+| --------- | ------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `Reveal`  | Fades and slides content in when it scrolls into view.        | Content is shown in place. No movement, no fade, no ScrollTrigger. |
+| `Stagger` | Animates its direct children in, one after another.           | Every child is shown in place.                                     |
+| `CountUp` | Counts a statistic up to its value when it scrolls into view. | The final value is shown, with no counting.                        |
 
-Requires Node 22.19 or later and pnpm 10.
+All three share the same rules:
+
+- **Readable without JavaScript.** The server renders the final state. Starting styles are applied on the client, inside `useGSAP()`, so nothing stays hidden if a script fails to load.
+- **No flash on hydration.** Content that is already on screen when a component mounts is left as it is. Only content below the fold animates.
+- **No layout shift.** Only `transform` and `opacity` animate, and `CountUp` reserves the width of its widest text.
+- **Keyboard-safe.** If focus moves into content that hasn't animated in yet, the animation finishes immediately.
+- **Screen readers get final values.** `CountUp`'s changing digits are `aria-hidden`; a visually hidden copy of the final text is read instead.
+- **Live reduced-motion switching.** `gsap.matchMedia()` swaps between the full-motion and reduced-motion branches when the OS setting changes, without a reload.
+- **Cleaned up on unmount.** Tweens, ScrollTriggers and media-query listeners are reverted by `useGSAP()`.
+
+## Usage
+
+> The package isn't published to npm yet. To try it, clone the repo and run Storybook (see [Running locally](#running-locally)).
+
+Peer dependencies: `react` 19, `gsap` 3.13 or later, and `@gsap/react` 2.1.2 or later. GSAP and all of its plugins are free, including for commercial use, under GSAP's own [standard license](https://gsap.com/community/standard-license/).
+
+```tsx
+import { CountUp, Reveal, Stagger } from 'accessible-motion';
+
+export function Features() {
+  return (
+    <section aria-labelledby="features-title">
+      <Reveal>
+        <h2 id="features-title">Everything a platform team asks for</h2>
+      </Reveal>
+
+      <Stagger as="ul" className="feature-grid">
+        <li>Deploy previews</li>
+        <li>Role-based access</li>
+        <li>Audit log</li>
+      </Stagger>
+
+      <dl>
+        <dt>Teams onboarded</dt>
+        <dd>
+          <CountUp value={1200} suffix="+" />
+        </dd>
+      </dl>
+    </section>
+  );
+}
+```
+
+The components are client components (`'use client'`) with serializable props, so they can be rendered directly from a Next.js Server Component.
+
+### Shared props
+
+`Reveal` and `Stagger` render the element you choose with `as` and pass other HTML attributes through.
+
+| Prop               | Default                             | Description                                                                                                 |
+| ------------------ | ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `direction`        | `'up'`                              | Direction content moves as it appears: `'up'`, `'down'`, `'left'`, `'right'` or `'none'` (fade only).       |
+| `distance`         | `24`                                | Distance travelled, in pixels.                                                                              |
+| `duration`         | `0.6` (`Reveal`), `0.5` (`Stagger`) | Seconds.                                                                                                    |
+| `delay`            | `0`                                 | Seconds.                                                                                                    |
+| `stagger`          | `0.08`                              | `Stagger` only: seconds between one child and the next.                                                     |
+| `threshold`        | `0.85`                              | How far down the viewport the element's top edge must reach before it animates, from 0 (top) to 1 (bottom). |
+| `initiallyVisible` | `'show'`                            | `'show'` leaves on-screen content alone at mount. Use `'animate'` for client-only views.                    |
+
+`CountUp` also takes `value`, `from` (default `0`), `decimals` (defaults to the decimals in `value`), `prefix`, `suffix`, `formatOptions` (passed to `Intl.NumberFormat`) and `locale` (default `'en-US'`, so the server and the browser format the number the same way).
+
+## Architecture
+
+```mermaid
+flowchart TD
+  subgraph Server
+    R[React render] --> H[HTML in its final state, with no animation styles]
+  end
+  subgraph Browser
+    H --> P[First paint: content is readable]
+    P --> U["Hydration: useGSAP() runs"]
+    U --> M{"gsap.matchMedia()"}
+    M -- reduce --> F[Keep the final state]
+    M -- no-preference --> V{On screen or scrolled past?}
+    V -- yes --> F
+    V -- no --> S[Set start state: opacity 0 and an offset]
+    S --> T[ScrollTrigger enters, or focus moves inside]
+    T --> A[Animate transform and opacity, then clear inline styles]
+  end
+  U -. unmount .-> X[Context reverted: tweens, ScrollTriggers, media queries]
+```
+
+Key decisions are recorded in [`docs/adr`](./docs/adr):
+
+- [0001: Build with tsdown, as unbundled ESM](./docs/adr/0001-build-with-tsdown.md)
+- [0002: Server-rendered HTML is the final state](./docs/adr/0002-server-rendered-final-state.md)
+- [0003: An explicit reduced-motion branch for every component](./docs/adr/0003-reduced-motion-branches.md)
+- [0004: Test animation behavior in a real browser](./docs/adr/0004-test-in-a-real-browser.md)
+
+```
+src/
+  Reveal/, Stagger/, CountUp/    component, stories and tests for each
+  internal/motion.ts             matchMedia conditions, ScrollTrigger setup, viewport helpers
+  internal/use-scroll-reveal.ts  shared hook behind Reveal and Stagger
+fixtures/                        pre-rendered sample page for end-to-end tests
+e2e/                             Playwright tests
+docs/adr/                        architecture decision records
+```
+
+## Running locally
+
+Requires Node 22.19 or later and pnpm 10. There are no environment variables.
 
 ```sh
 pnpm install
 pnpm storybook        # Storybook on http://localhost:6006
-pnpm check            # typecheck, lint, format check, unit + Storybook tests, build
+pnpm check            # typecheck, lint, format check, unit + Storybook tests, build, size budgets
 ```
+
+To see the reduced-motion behavior, turn on your OS setting or use Chrome DevTools (Rendering → Emulate CSS media feature `prefers-reduced-motion`). The stories update without a reload.
 
 End-to-end tests run in Playwright against the built Storybook and a small server-rendered fixture page:
 
@@ -25,6 +132,41 @@ pnpm build:fixture
 pnpm e2e
 ```
 
+## Tests and CI
+
+GitHub Actions runs on every pull request and on pushes to `main`:
+
+- **Typecheck, lint, build and size:** `tsc` (strict), ESLint (typescript-eslint strict type-checked, react-hooks, jsx-a11y, Storybook), Prettier, the tsdown build with publint, and `size-limit`.
+- **Unit and Storybook tests:** Vitest in Chromium (browser mode). Unit tests cover server markup, scroll behavior, reduced motion (emulated through the Chrome DevTools Protocol, including switching it on mid-animation), keyboard focus, layout stability and cleanup on unmount, all under React Strict Mode. Every story runs as a test: its play function plus an axe scan that fails on any violation.
+- **End-to-end tests:** Playwright against the built Storybook and the pre-rendered fixture page:
+  - every story, with `reducedMotion: 'reduce'` and with full motion, ends with nothing transparent or transformed;
+  - with JavaScript disabled, and when the app script fails to load, all content is readable;
+  - after hydration, nothing that was painted on screen is hidden again, and the layout-shift score is 0;
+  - mid-count, the accessibility tree only contains `CountUp`'s final values;
+  - axe passes on the hydrated page and on the page without its script.
+
+### Bundle size
+
+Budgets are set per component in [`.size-limit.js`](./.size-limit.js) and checked in CI. Sizes are minified and brotli-compressed, measured with `size-limit` on this repo's build. React, `gsap` and `@gsap/react` are peer dependencies, so they aren't counted except in the last row.
+
+| Import                                           | Size    | Budget  |
+| ------------------------------------------------ | ------- | ------- |
+| `Reveal`                                         | 772 B   | 900 B   |
+| `Stagger`                                        | 784 B   | 900 B   |
+| `CountUp`                                        | 1.09 kB | 1.25 kB |
+| All components                                   | 1.6 kB  | 1.85 kB |
+| All components, with GSAP core and ScrollTrigger | 41.5 kB | 45 kB   |
+
+## Roadmap
+
+- [#1 Phase 1](https://github.com/adam-sch/accessible-motion/issues/1): library scaffold, Storybook, CI, and `Reveal`, `Stagger` and `CountUp`
+- [#2 Phase 2](https://github.com/adam-sch/accessible-motion/issues/2): `SplitHeadline`, `LogoMarquee` and `DrawPath`
+- [#3 Phase 3](https://github.com/adam-sch/accessible-motion/issues/3): `PinnedSteps`, `ParallaxMedia` and `InteractiveDiagram`
+- [#4 Phase 4](https://github.com/adam-sch/accessible-motion/issues/4): `LottiePlayer` and a demo landing page
+- [#5 Phase 5](https://github.com/adam-sch/accessible-motion/issues/5): deployed Storybook and accessibility notes
+
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE). GSAP is distributed under its own [standard license](https://gsap.com/community/standard-license/).
+
+All names and figures in the stories and the fixture page are sample content for Acme Cloud, a fictional company.
