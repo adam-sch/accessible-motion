@@ -1,4 +1,4 @@
-import { CountUp, Reveal, Stagger } from 'accessible-motion';
+import { CountUp, Reveal, SplitHeadline, Stagger } from 'accessible-motion';
 import { useEffect } from 'react';
 
 // Sample content for a fictional company. None of these names, figures or
@@ -97,8 +97,10 @@ export function App() {
         </section>
 
         <section className="story" aria-labelledby="story-title">
+          <SplitHeadline id="story-title" data-testid="story-title">
+            Built for the second year, not just the first week
+          </SplitHeadline>
           <Reveal>
-            <h2 id="story-title">Built for the second year, not just the first week</h2>
             <p>
               Tools that start as a spreadsheet tend to end up running a business process. Acme
               Cloud keeps versions of every form and workflow, so changing one never breaks the

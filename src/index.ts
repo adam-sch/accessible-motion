@@ -1,4 +1,10 @@
 export { CountUp, type CountUpProps } from './CountUp/CountUp';
 export { Reveal, type RevealElement, type RevealProps } from './Reveal/Reveal';
+export {
+  type SplitBy,
+  SplitHeadline,
+  type SplitHeadlineElement,
+  type SplitHeadlineProps,
+} from './SplitHeadline/SplitHeadline';
 export { Stagger, type StaggerElement, type StaggerProps } from './Stagger/Stagger';
 export type { InitiallyVisible, RevealDirection } from './internal/use-scroll-reveal';

@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format is based on 
 - `Reveal`: fades and slides content in on scroll.
 - `Stagger`: animates its direct children in, one after another, on scroll.
 - `CountUp`: counts a statistic up to its value on scroll. Screen readers get the final value only.
+- `SplitHeadline`: animates a heading in by word or by line with SplitText. Screen readers read the whole heading while it is split, and the original markup is restored once it has animated.
 - A reduced-motion branch for each component through `gsap.matchMedia()`, switched live when the OS setting changes.
 - Server-rendered final states, with no flash on hydration for content already on screen.
 - Storybook with the a11y addon, interaction tests, and Playwright tests for reduced motion, JavaScript disabled, hydration and layout shift.

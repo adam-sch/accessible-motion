@@ -91,3 +91,13 @@ a {
   font-weight: 700;
   color: var(--am-accent);
 }
+
+.display-heading {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.display-heading.narrow {
+  max-width: 18rem;
+}

@@ -13,11 +13,12 @@
 - The `gsap.matchMedia()` instance is created inside `useGSAP()`, so it is reverted with the component.
 - Reduced-motion behavior per component:
 
-| Component | Reduced motion                                                         |
-| --------- | ---------------------------------------------------------------------- |
-| `Reveal`  | Content is shown in place. No movement, no fade, no ScrollTrigger.     |
-| `Stagger` | Every child is shown in place. No movement, no fade, no ScrollTrigger. |
-| `CountUp` | The final value is shown. No counting.                                 |
+| Component       | Reduced motion                                                         |
+| --------------- | ---------------------------------------------------------------------- |
+| `Reveal`        | Content is shown in place. No movement, no fade, no ScrollTrigger.     |
+| `Stagger`       | Every child is shown in place. No movement, no fade, no ScrollTrigger. |
+| `CountUp`       | The final value is shown. No counting.                                 |
+| `SplitHeadline` | The heading is never split. It is shown as rendered.                   |
 
 - When the setting changes while the page is open, GSAP reverts the full-motion branch and runs the reduced-motion one, so hidden content appears and a counter jumps to its final value without a reload.
 
