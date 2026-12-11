@@ -11,7 +11,8 @@ const withGsap = (config) => ({ ...config, external: /^(react|react-dom)($|\/)/ 
 export default [
   { name: 'Reveal', path: 'dist/index.js', import: '{ Reveal }', limit: '900 B' },
   { name: 'Stagger', path: 'dist/index.js', import: '{ Stagger }', limit: '900 B' },
-  { name: 'All components', path: 'dist/index.js', import: '*', limit: '1.1 kB' },
+  { name: 'CountUp', path: 'dist/index.js', import: '{ CountUp }', limit: '1.25 kB' },
+  { name: 'All components', path: 'dist/index.js', import: '*', limit: '1.85 kB' },
   {
     name: 'All components, with GSAP and ScrollTrigger',
     path: 'dist/index.js',

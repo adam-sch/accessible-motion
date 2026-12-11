@@ -105,6 +105,34 @@ test.describe('server-rendered fixture page', () => {
     });
   });
 
+  test.describe('statistics', () => {
+    test.use({ reducedMotion: 'no-preference' });
+
+    const finalValues = `
+      - term: Teams onboarded
+      - definition: 1,200+
+      - term: Median setup time
+      - definition: 14 min
+      - term: Uptime last quarter
+      - definition: 99.95%
+    `;
+
+    test('screen readers get only the final values, even mid-count', async ({ page }) => {
+      await openHydrated(page);
+      const stats = page.getByTestId('stats');
+      const digits = stats.locator('dd [aria-hidden="true"] > :last-child').first();
+      await expect(digits).toHaveText('0+');
+
+      await stats.scrollIntoViewIfNeeded();
+      await expect(digits).not.toHaveText('0+');
+      await expect(digits).not.toHaveText('1,200+');
+
+      await expect(stats).toMatchAriaSnapshot(finalValues);
+      await expect(digits).toHaveText('1,200+');
+      await expect(stats).toMatchAriaSnapshot(finalValues);
+    });
+  });
+
   test.describe('with prefers-reduced-motion: reduce', () => {
     test.use({ reducedMotion: 'reduce' });
 
@@ -128,6 +156,11 @@ test.describe('server-rendered fixture page', () => {
     test('all content is readable', async ({ page }) => {
       await page.goto(FIXTURE_URL);
       await expectReadable(await page.locator(TEXT).all());
+      await expect(page.getByTestId('stats')).toMatchAriaSnapshot(`
+        - definition: 1,200+
+        - definition: 14 min
+        - definition: 99.95%
+      `);
     });
   });
 
