@@ -105,6 +105,29 @@ test.describe('server-rendered fixture page', () => {
     });
   });
 
+  test.describe('split headline', () => {
+    test.use({ reducedMotion: 'no-preference' });
+
+    const name = 'Built for the second year, not just the first week';
+
+    test('reads as one heading while split, and passes axe', async ({ page }) => {
+      await openHydrated(page);
+      const heading = page.getByTestId('story-title');
+
+      // Below the fold: split into hidden words, ready to animate.
+      await expect(heading.locator('[aria-hidden="true"]').first()).toBeAttached();
+      await expect(heading).toMatchAriaSnapshot(`- heading "${name}" [level=2]`);
+      const results = await new AxeBuilder({ page }).include('.story').analyze();
+      expect(results.violations).toEqual([]);
+
+      await heading.scrollIntoViewIfNeeded();
+
+      // Back to the server-rendered markup once it has animated.
+      await expect(heading).toHaveJSProperty('innerHTML', `<span>${name}</span>`);
+      await expect(heading).toMatchAriaSnapshot(`- heading "${name}" [level=2]`);
+    });
+  });
+
   test.describe('statistics', () => {
     test.use({ reducedMotion: 'no-preference' });
 
