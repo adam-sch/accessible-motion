@@ -354,6 +354,74 @@ test.describe('server-rendered fixture page', () => {
     });
   });
 
+  test.describe('interactive diagram', () => {
+    const diagram = (page: Page) => page.getByTestId('diagram');
+    const labels = ['Browser', 'Edge cache', 'App server', 'Database'];
+    const activeDetails = (page: Page) =>
+      diagram(page)
+        .locator('li[data-active]')
+        .evaluateAll((items) => items.map((li) => li.querySelector('strong')?.textContent));
+
+    test('every region is reachable by keyboard, and focus matches hover', async ({ page }) => {
+      await openHydrated(page);
+      await diagram(page).scrollIntoViewIfNeeded();
+      await page.getByRole('heading', { name: 'Where your data goes' }).click();
+
+      for (const label of labels) {
+        await page.keyboard.press('Tab');
+        const region = diagram(page).getByRole('button', { name: label });
+        await expect(region).toBeFocused();
+        await expect.poll(() => activeDetails(page)).toEqual([label]);
+      }
+
+      await page.keyboard.press('Tab');
+      await expect.poll(() => activeDetails(page)).toEqual([]);
+
+      for (const label of labels) {
+        await diagram(page).getByRole('button', { name: label }).hover();
+        await expect.poll(() => activeDetails(page)).toEqual([label]);
+      }
+    });
+
+    test('passes axe while a region is highlighted', async ({ page }) => {
+      await openHydrated(page);
+      await diagram(page).getByRole('button', { name: 'App server' }).focus();
+      const results = await new AxeBuilder({ page }).include('.architecture').analyze();
+      expect(results.violations).toEqual([]);
+    });
+
+    test.describe('with JavaScript disabled', () => {
+      test.use({ javaScriptEnabled: false });
+
+      test('shows the diagram as an image group with every detail listed', async ({ page }) => {
+        await page.goto(FIXTURE_URL);
+        await expect(diagram(page)).toMatchAriaSnapshot(`
+          - figure "How a form submission travels, sample architecture":
+            - group "How a form submission travels, sample architecture":
+              - img "Browser"
+              - img "Edge cache"
+              - img "App server"
+              - img "Database"
+            - text: How a form submission travels, sample architecture
+            - list:
+              - listitem:
+                - strong: Browser
+                - text: Loads the form and sends each submission over HTTPS.
+              - listitem:
+                - strong: Edge cache
+                - text: Serves the form itself from the nearest region.
+              - listitem:
+                - strong: App server
+                - text: Checks each submission against the form’s rules.
+              - listitem:
+                - strong: Database
+                - text: Stores submissions in the workspace’s home region.
+        `);
+        await expect(diagram(page).getByRole('button')).toHaveCount(0);
+      });
+    });
+  });
+
   test.describe('drawn chart', () => {
     const name = 'Weekly active builders, sample data';
     const description =

@@ -6,16 +6,17 @@ React components for the scroll animations marketing sites ask for, built on [GS
 
 ## Components
 
-| Component       | What it does                                                                           | With `prefers-reduced-motion: reduce`                              |
-| --------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `Reveal`        | Fades and slides content in when it scrolls into view.                                 | Content is shown in place. No movement, no fade, no ScrollTrigger. |
-| `Stagger`       | Animates its direct children in, one after another.                                    | Every child is shown in place.                                     |
-| `CountUp`       | Counts a statistic up to its value when it scrolls into view.                          | The final value is shown, with no counting.                        |
-| `SplitHeadline` | Animates a heading in, word by word or line by line.                                   | The heading is never split.                                        |
-| `LogoMarquee`   | A continuously scrolling strip of logos, with a pause button.                          | A static list of logos that wraps onto more rows.                  |
-| `DrawPath`      | Draws an SVG's strokes when it scrolls into view, once or tied to the scroll position. | The SVG is shown fully drawn.                                      |
-| `ParallaxMedia` | An image or video that drifts slightly as the page scrolls past it.                    | A still, centered crop.                                            |
-| `PinnedSteps`   | Steps of text that scroll past a sticky panel showing the current step's media.        | Each step's media sits under its text.                             |
+| Component            | What it does                                                                           | With `prefers-reduced-motion: reduce`                              |
+| -------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `Reveal`             | Fades and slides content in when it scrolls into view.                                 | Content is shown in place. No movement, no fade, no ScrollTrigger. |
+| `Stagger`            | Animates its direct children in, one after another.                                    | Every child is shown in place.                                     |
+| `CountUp`            | Counts a statistic up to its value when it scrolls into view.                          | The final value is shown, with no counting.                        |
+| `SplitHeadline`      | Animates a heading in, word by word or line by line.                                   | The heading is never split.                                        |
+| `LogoMarquee`        | A continuously scrolling strip of logos, with a pause button.                          | A static list of logos that wraps onto more rows.                  |
+| `DrawPath`           | Draws an SVG's strokes when it scrolls into view, once or tied to the scroll position. | The SVG is shown fully drawn.                                      |
+| `ParallaxMedia`      | An image or video that drifts slightly as the page scrolls past it.                    | A still, centered crop.                                            |
+| `PinnedSteps`        | Steps of text that scroll past a sticky panel showing the current step's media.        | Each step's media sits under its text.                             |
+| `InteractiveDiagram` | An SVG diagram whose regions highlight their details on hover, focus or press.         | Highlighting is instant.                                           |
 
 All of them share the same rules:
 
@@ -85,6 +86,8 @@ The components are client components (`'use client'`) with serializable props, s
 
 `PinnedSteps` takes `steps`, an array of `{ title, content, media }`, plus `headingLevel` (default `'h3'`) and `fade` (crossfade seconds, default `0.4`). The page scrolls natively; the panel is CSS `position: sticky`. The two-column layout applies from `48rem` wide; below that, and with reduced motion or without JavaScript, each step's media sits under its text. Set `--am-step-height` and `--am-steps-top` to change how tall each step is and where the panel sticks ([ADR 0007](./docs/adr/0007-pinned-steps-with-css-sticky.md)).
 
+`InteractiveDiagram` takes a `title` (its caption and accessible name), a `viewBox`, and `regions`, an array of `{ id, label, detail, shape }` in the order keyboard users should visit them. Decorative SVG, such as connecting lines, goes in `children`. `dim` (default `0.7`) is the opacity of the other regions while one is active; keep any text in them at 4.5:1 contrast. The details are always listed under the diagram, and the active entry gets `data-active` for styling ([ADR 0008](./docs/adr/0008-diagram-details-always-visible.md)).
+
 `CountUp` also takes `value`, `from` (default `0`), `decimals` (defaults to the decimals in `value`), `prefix`, `suffix`, `formatOptions` (passed to `Intl.NumberFormat`) and `locale` (default `'en-US'`, so the server and the browser format the number the same way).
 
 ## Architecture
@@ -117,13 +120,14 @@ Key decisions are recorded in [`docs/adr`](./docs/adr):
 - [0005: Split headings keep a visually hidden copy of their text](./docs/adr/0005-split-text-screen-reader-copy.md)
 - [0006: LogoMarquee picks its layout in CSS and pauses on every interaction](./docs/adr/0006-logo-marquee-layout-and-pausing.md)
 - [0007: PinnedSteps uses CSS sticky positioning, not ScrollTrigger pinning](./docs/adr/0007-pinned-steps-with-css-sticky.md)
+- [0008: InteractiveDiagram keeps its details in a visible list](./docs/adr/0008-diagram-details-always-visible.md)
 
 ```
 src/
   Reveal/, Stagger/, CountUp/,   component, stories and tests for each
   SplitHeadline/, LogoMarquee/,
   DrawPath/, ParallaxMedia/,
-  PinnedSteps/
+  PinnedSteps/, InteractiveDiagram/
   internal/motion.ts             matchMedia conditions, ScrollTrigger setup, viewport helpers
   internal/use-scroll-reveal.ts  shared hook behind Reveal and Stagger
   internal/visually-hidden.ts    screen-reader-only style
@@ -167,6 +171,7 @@ GitHub Actions runs on every pull request and on pushes to `main`:
   - `LogoMarquee` moves, stops with its pause button and on hover, stays still under reduced motion, shows every logo unclipped without JavaScript, and exposes only one list;
   - `ParallaxMedia` drifts with the scroll position without uncovering its frame, is still under reduced motion, and covers its frame without JavaScript;
   - `PinnedSteps` reads heading, text and media for each step in order, shows the current step's media, scrolls natively, and lays each step out inline with reduced motion or without JavaScript;
+  - every `InteractiveDiagram` region is reachable with Tab, focus and hover mark the same details, axe passes while one is highlighted, and without JavaScript it is a captioned group of labelled images with its details listed;
   - `DrawPath`'s chart is an image with a name and description, draws in on scroll, and is fully drawn with reduced motion or without JavaScript;
   - while split, `SplitHeadline` is one heading with its full text in the accessibility tree, and passes axe;
   - axe passes on the hydrated page and on the page without its script.
@@ -181,12 +186,13 @@ Budgets are set per component in [`.size-limit.js`](./.size-limit.js) and checke
 | `Stagger`                                                            | 784 B    | 900 B   |
 | `CountUp`                                                            | 1.09 kB  | 1.25 kB |
 | `DrawPath`                                                           | 858 B    | 1 kB    |
+| `InteractiveDiagram`                                                 | 982 B    | 1.1 kB  |
 | `SplitHeadline`                                                      | 817 B    | 1 kB    |
 | `LogoMarquee`                                                        | 1.66 kB  | 1.9 kB  |
 | `ParallaxMedia`                                                      | 666 B    | 800 B   |
 | `PinnedSteps`                                                        | 1.05 kB  | 1.25 kB |
-| All components                                                       | 4.38 kB  | 5 kB    |
-| All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 48.33 kB | 52 kB   |
+| All components                                                       | 4.96 kB  | 5.7 kB  |
+| All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 48.94 kB | 52 kB   |
 
 ## Roadmap
 

@@ -1,5 +1,10 @@
 export { CountUp, type CountUpProps } from './CountUp/CountUp';
 export { DrawPath, type DrawPathProps } from './DrawPath/DrawPath';
+export {
+  type DiagramRegion,
+  InteractiveDiagram,
+  type InteractiveDiagramProps,
+} from './InteractiveDiagram/InteractiveDiagram';
 export { LogoMarquee, type LogoMarqueeProps } from './LogoMarquee/LogoMarquee';
 export { ParallaxMedia, type ParallaxMediaProps } from './ParallaxMedia/ParallaxMedia';
 export { type PinnedStep, PinnedSteps, type PinnedStepsProps } from './PinnedSteps/PinnedSteps';

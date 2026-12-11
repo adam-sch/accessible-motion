@@ -14,6 +14,7 @@ All notable changes to this project are documented here. The format is based on 
 - `DrawPath`: draws an SVG's strokes on scroll with DrawSVG, once or scrubbed. Decorative SVGs are `aria-hidden`; with a `title` (and optional `description`) the SVG is an image with a name and description.
 - `ParallaxMedia`: an image or video that drifts slightly with the scroll position inside a fixed, clipped frame. Still under reduced motion and without JavaScript.
 - `PinnedSteps`: steps of text that scroll natively past a sticky panel showing the current step's media. No scroll-jacking; reading order is each step's heading, text and media.
+- `InteractiveDiagram`: an SVG diagram whose regions highlight their entry in an always-visible details list on hover, focus or press. Regions are keyboard-focusable buttons after hydration and labelled images before it.
 - A reduced-motion branch for each component through `gsap.matchMedia()`, switched live when the OS setting changes.
 - Server-rendered final states, with no flash on hydration for content already on screen.
 - Storybook with the a11y addon, interaction tests, and Playwright tests for reduced motion, JavaScript disabled, hydration and layout shift.

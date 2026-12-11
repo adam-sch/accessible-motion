@@ -158,3 +158,30 @@ a {
   color: var(--am-heading);
   font-weight: 600;
 }
+
+.diagram {
+  max-width: 48rem;
+  margin: 0;
+  --am-diagram-focus: var(--am-highlight);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram figcaption {
+  margin-block: 0.75rem;
+  color: var(--am-muted);
+}
+
+.diagram li {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid transparent;
+}
+
+.diagram li[data-active] {
+  border-left-color: var(--am-highlight);
+  background: var(--am-band);
+}

@@ -15,6 +15,10 @@ function chromium() {
   };
 }
 
+// `pnpm test` runs the two projects one after the other, in separate
+// processes. Run together they share browser state (emulated media from the
+// Chrome DevTools Protocol, viewport size), and scroll-triggered tests in one
+// project would see the other's settings.
 export default defineConfig({
   test: {
     projects: [

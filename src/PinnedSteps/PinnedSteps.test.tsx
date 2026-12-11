@@ -1,6 +1,6 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { renderToString } from 'react-dom/server';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 
@@ -48,6 +48,11 @@ beforeEach(async () => {
 afterEach(async () => {
   await emulateReducedMotion(false);
   window.scrollTo(0, 0);
+});
+
+afterAll(async () => {
+  // Put the default viewport back so later test files keep their layout.
+  await page.viewport(414, 896);
 });
 
 describe('PinnedSteps', () => {

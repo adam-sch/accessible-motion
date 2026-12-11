@@ -206,3 +206,30 @@ main > section.band {
   color: var(--heading);
   font-weight: 600;
 }
+
+.diagram {
+  margin: 0;
+  --am-diagram-focus: var(--highlight);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 48rem;
+  height: auto;
+}
+
+.diagram figcaption {
+  margin-block: 0.75rem;
+  color: var(--muted);
+}
+
+.diagram li {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid transparent;
+}
+
+.diagram li[data-active] {
+  border-left-color: var(--highlight);
+  background: var(--band);
+}

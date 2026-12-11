@@ -13,16 +13,17 @@
 - The `gsap.matchMedia()` instance is created inside `useGSAP()`, so it is reverted with the component.
 - Reduced-motion behavior per component:
 
-| Component       | Reduced motion                                                                   |
-| --------------- | -------------------------------------------------------------------------------- |
-| `Reveal`        | Content is shown in place. No movement, no fade, no ScrollTrigger.               |
-| `Stagger`       | Every child is shown in place. No movement, no fade, no ScrollTrigger.           |
-| `CountUp`       | The final value is shown. No counting.                                           |
-| `SplitHeadline` | The heading is never split. It is shown as rendered.                             |
-| `LogoMarquee`   | A static list of logos that wraps onto more rows. No copies and no pause button. |
-| `DrawPath`      | The SVG is shown fully drawn. No dashes, no ScrollTrigger.                       |
-| `ParallaxMedia` | A still, centered crop. No ScrollTrigger.                                        |
-| `PinnedSteps`   | Each step's media sits under its text. No sticky panel, no fades.                |
+| Component            | Reduced motion                                                                   |
+| -------------------- | -------------------------------------------------------------------------------- |
+| `Reveal`             | Content is shown in place. No movement, no fade, no ScrollTrigger.               |
+| `Stagger`            | Every child is shown in place. No movement, no fade, no ScrollTrigger.           |
+| `CountUp`            | The final value is shown. No counting.                                           |
+| `SplitHeadline`      | The heading is never split. It is shown as rendered.                             |
+| `LogoMarquee`        | A static list of logos that wraps onto more rows. No copies and no pause button. |
+| `DrawPath`           | The SVG is shown fully drawn. No dashes, no ScrollTrigger.                       |
+| `ParallaxMedia`      | A still, centered crop. No ScrollTrigger.                                        |
+| `PinnedSteps`        | Each step's media sits under its text. No sticky panel, no fades.                |
+| `InteractiveDiagram` | Highlighting is instant, with no fade.                                           |
 
 - When the setting changes while the page is open, GSAP reverts the full-motion branch and runs the reduced-motion one, so hidden content appears and a counter jumps to its final value without a reload.
 
