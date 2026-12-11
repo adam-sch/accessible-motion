@@ -33,6 +33,7 @@ export default defineConfig({
             'gsap/ScrollTrigger',
             'gsap/SplitText',
             'gsap/DrawSVGPlugin',
+            '@lottiefiles/dotlottie-react',
             '@gsap/react',
           ],
         },

@@ -25,6 +25,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./lottie": {
+      "types": "./dist/lottie.d.ts",
+      "default": "./dist/lottie.js"
+    },
     "./package.json": "./package.json"
   },
   "main": "./dist/index.js",
@@ -37,8 +41,14 @@
   },
   "peerDependencies": {
     "@gsap/react": "^2.1.2",
+    "@lottiefiles/dotlottie-react": "^0.22.0",
     "gsap": "^3.13.0",
     "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@lottiefiles/dotlottie-react": {
+      "optional": true
+    }
   },
   "packageManager": "pnpm@10.28.0",
   "scripts": {
@@ -62,6 +72,8 @@
     "@eslint/compat": "2.1.1",
     "@eslint/js": "10.0.1",
     "@gsap/react": "2.1.2",
+    "@lottiefiles/dotlottie-react": "0.22.3",
+    "@lottiefiles/dotlottie-web": "0.83.2",
     "@playwright/test": "1.66.0",
     "@size-limit/preset-small-lib": "14.3.0",
     "@storybook/addon-a11y": "11.0.2",

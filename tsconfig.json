@@ -20,7 +20,8 @@
     "noEmit": true,
 
     "paths": {
-      "accessible-motion": ["./src/index.ts"]
+      "accessible-motion": ["./src/index.ts"],
+      "accessible-motion/lottie": ["./src/lottie.ts"]
     }
   },
   "include": ["src", "test", ".storybook/**/*", "e2e", "fixtures", "scripts", "*.ts"]
