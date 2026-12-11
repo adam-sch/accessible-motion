@@ -1,5 +1,7 @@
-import { CountUp, Reveal, SplitHeadline, Stagger } from 'accessible-motion';
+import { CountUp, LogoMarquee, Reveal, SplitHeadline, Stagger } from 'accessible-motion';
 import { useEffect } from 'react';
+
+import { SAMPLE_COMPANIES, SampleLogo } from '../../test/sample-logos';
 
 // Sample content for a fictional company. None of these names, figures or
 // quotes describe a real product.
@@ -57,6 +59,16 @@ export function App() {
               Start a free trial
             </a>
           </Reveal>
+        </section>
+
+        <section className="customers" aria-labelledby="customers-title">
+          <h2 id="customers-title">Teams building on Acme Cloud</h2>
+          <p className="sample-note">Placeholder logos, not real companies.</p>
+          <LogoMarquee label="Teams building on Acme Cloud" data-testid="logos">
+            {SAMPLE_COMPANIES.map((name) => (
+              <SampleLogo key={name} name={name} />
+            ))}
+          </LogoMarquee>
         </section>
 
         <section className="features" aria-labelledby="features-title">
