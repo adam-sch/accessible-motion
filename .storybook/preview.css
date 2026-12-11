@@ -185,3 +185,7 @@ a {
   border-left-color: var(--am-highlight);
   background: var(--am-band);
 }
+
+.lottie {
+  width: 16rem;
+}
