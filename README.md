@@ -15,6 +15,7 @@ React components for the scroll animations marketing sites ask for, built on [GS
 | `LogoMarquee`   | A continuously scrolling strip of logos, with a pause button.                          | A static list of logos that wraps onto more rows.                  |
 | `DrawPath`      | Draws an SVG's strokes when it scrolls into view, once or tied to the scroll position. | The SVG is shown fully drawn.                                      |
 | `ParallaxMedia` | An image or video that drifts slightly as the page scrolls past it.                    | A still, centered crop.                                            |
+| `PinnedSteps`   | Steps of text that scroll past a sticky panel showing the current step's media.        | Each step's media sits under its text.                             |
 
 All of them share the same rules:
 
@@ -82,6 +83,8 @@ The components are client components (`'use client'`) with serializable props, s
 
 `ParallaxMedia` wraps one image, picture or video, which it stretches to cover its frame. Give the frame a size with `aspectRatio` (such as `'16 / 9'`) or your own styles. `strength` (default `0.12`) is how far the media drifts, as a fraction of the frame's height; the media is that much taller than the frame, so no edge ever shows. The motion is tied to the scroll position, so nothing moves while the page is still.
 
+`PinnedSteps` takes `steps`, an array of `{ title, content, media }`, plus `headingLevel` (default `'h3'`) and `fade` (crossfade seconds, default `0.4`). The page scrolls natively; the panel is CSS `position: sticky`. The two-column layout applies from `48rem` wide; below that, and with reduced motion or without JavaScript, each step's media sits under its text. Set `--am-step-height` and `--am-steps-top` to change how tall each step is and where the panel sticks ([ADR 0007](./docs/adr/0007-pinned-steps-with-css-sticky.md)).
+
 `CountUp` also takes `value`, `from` (default `0`), `decimals` (defaults to the decimals in `value`), `prefix`, `suffix`, `formatOptions` (passed to `Intl.NumberFormat`) and `locale` (default `'en-US'`, so the server and the browser format the number the same way).
 
 ## Architecture
@@ -113,12 +116,14 @@ Key decisions are recorded in [`docs/adr`](./docs/adr):
 - [0004: Test animation behavior in a real browser](./docs/adr/0004-test-in-a-real-browser.md)
 - [0005: Split headings keep a visually hidden copy of their text](./docs/adr/0005-split-text-screen-reader-copy.md)
 - [0006: LogoMarquee picks its layout in CSS and pauses on every interaction](./docs/adr/0006-logo-marquee-layout-and-pausing.md)
+- [0007: PinnedSteps uses CSS sticky positioning, not ScrollTrigger pinning](./docs/adr/0007-pinned-steps-with-css-sticky.md)
 
 ```
 src/
   Reveal/, Stagger/, CountUp/,   component, stories and tests for each
   SplitHeadline/, LogoMarquee/,
-  DrawPath/, ParallaxMedia/
+  DrawPath/, ParallaxMedia/,
+  PinnedSteps/
   internal/motion.ts             matchMedia conditions, ScrollTrigger setup, viewport helpers
   internal/use-scroll-reveal.ts  shared hook behind Reveal and Stagger
   internal/visually-hidden.ts    screen-reader-only style
@@ -161,6 +166,7 @@ GitHub Actions runs on every pull request and on pushes to `main`:
   - mid-count, the accessibility tree only contains `CountUp`'s final values;
   - `LogoMarquee` moves, stops with its pause button and on hover, stays still under reduced motion, shows every logo unclipped without JavaScript, and exposes only one list;
   - `ParallaxMedia` drifts with the scroll position without uncovering its frame, is still under reduced motion, and covers its frame without JavaScript;
+  - `PinnedSteps` reads heading, text and media for each step in order, shows the current step's media, scrolls natively, and lays each step out inline with reduced motion or without JavaScript;
   - `DrawPath`'s chart is an image with a name and description, draws in on scroll, and is fully drawn with reduced motion or without JavaScript;
   - while split, `SplitHeadline` is one heading with its full text in the accessibility tree, and passes axe;
   - axe passes on the hydrated page and on the page without its script.
@@ -178,8 +184,9 @@ Budgets are set per component in [`.size-limit.js`](./.size-limit.js) and checke
 | `SplitHeadline`                                                      | 817 B    | 1 kB    |
 | `LogoMarquee`                                                        | 1.66 kB  | 1.9 kB  |
 | `ParallaxMedia`                                                      | 666 B    | 800 B   |
-| All components                                                       | 3.79 kB  | 4.4 kB  |
-| All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 47.72 kB | 52 kB   |
+| `PinnedSteps`                                                        | 1.05 kB  | 1.25 kB |
+| All components                                                       | 4.38 kB  | 5 kB    |
+| All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 48.33 kB | 52 kB   |
 
 ## Roadmap
 
