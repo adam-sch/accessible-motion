@@ -24,6 +24,7 @@
 | `ParallaxMedia`      | A still, centered crop. No ScrollTrigger.                                        |
 | `PinnedSteps`        | Each step's media sits under its text. No sticky panel, no fades.                |
 | `InteractiveDiagram` | Highlighting is instant, with no fade.                                           |
+| `LottiePlayer`       | A still frame (`staticFrame`). It plays only when the play button is pressed.    |
 
 - When the setting changes while the page is open, GSAP reverts the full-motion branch and runs the reduced-motion one, so hidden content appears and a counter jumps to its final value without a reload.
 
