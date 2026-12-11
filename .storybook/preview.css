@@ -144,3 +144,17 @@ a {
 .parallax--wide {
   max-width: none;
 }
+
+.steps-stage {
+  padding: 30vh 2rem;
+}
+
+.step-panel {
+  display: grid;
+  place-items: end start;
+  aspect-ratio: 4 / 3;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  color: var(--am-heading);
+  font-weight: 600;
+}
