@@ -14,8 +14,9 @@ export default [
   { name: 'Reveal', path: 'dist/index.js', import: '{ Reveal }', limit: '900 B' },
   { name: 'Stagger', path: 'dist/index.js', import: '{ Stagger }', limit: '900 B' },
   { name: 'CountUp', path: 'dist/index.js', import: '{ CountUp }', limit: '1.25 kB' },
+  { name: 'LogoMarquee', path: 'dist/index.js', import: '{ LogoMarquee }', limit: '1.9 kB' },
   { name: 'SplitHeadline', path: 'dist/index.js', import: '{ SplitHeadline }', limit: '1 kB' },
-  { name: 'All components', path: 'dist/index.js', import: '*', limit: '2.2 kB' },
+  { name: 'All components', path: 'dist/index.js', import: '*', limit: '3.6 kB' },
   {
     name: 'All components, with GSAP and the plugins they use',
     path: 'dist/index.js',
