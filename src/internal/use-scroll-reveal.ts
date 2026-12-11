@@ -97,6 +97,9 @@ export function useScrollReveal(
           delay,
           stagger,
           ease: 'power2.out',
+          // Write the starting state now, before the first paint, instead of
+          // GSAP's default of batching it to the end of the tick.
+          lazy: false,
           // Leave no inline transform behind: a lingering transform creates a
           // containing block that breaks position: fixed descendants.
           clearProps: 'opacity,transform',
