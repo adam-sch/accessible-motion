@@ -1,7 +1,16 @@
-import { CountUp, DrawPath, LogoMarquee, Reveal, SplitHeadline, Stagger } from 'accessible-motion';
+import {
+  CountUp,
+  DrawPath,
+  LogoMarquee,
+  ParallaxMedia,
+  Reveal,
+  SplitHeadline,
+  Stagger,
+} from 'accessible-motion';
 import { useEffect } from 'react';
 
 import { SAMPLE_COMPANIES, SampleLogo } from '../../test/sample-logos';
+import { SAMPLE_IMAGE, SAMPLE_IMAGE_ALT } from '../../test/sample-media';
 
 // Sample content for a fictional company. None of these names, figures or
 // quotes describe a real product.
@@ -106,6 +115,12 @@ export function App() {
               </dd>
             </div>
           </dl>
+        </section>
+
+        <section className="scenery" aria-label="Scenery">
+          <ParallaxMedia data-testid="parallax" aspectRatio="21 / 9">
+            <img src={SAMPLE_IMAGE} alt={SAMPLE_IMAGE_ALT} />
+          </ParallaxMedia>
         </section>
 
         <section className="growth" aria-labelledby="growth-title">

@@ -16,8 +16,9 @@ export default [
   { name: 'CountUp', path: 'dist/index.js', import: '{ CountUp }', limit: '1.25 kB' },
   { name: 'DrawPath', path: 'dist/index.js', import: '{ DrawPath }', limit: '1 kB' },
   { name: 'LogoMarquee', path: 'dist/index.js', import: '{ LogoMarquee }', limit: '1.9 kB' },
+  { name: 'ParallaxMedia', path: 'dist/index.js', import: '{ ParallaxMedia }', limit: '800 B' },
   { name: 'SplitHeadline', path: 'dist/index.js', import: '{ SplitHeadline }', limit: '1 kB' },
-  { name: 'All components', path: 'dist/index.js', import: '*', limit: '4.1 kB' },
+  { name: 'All components', path: 'dist/index.js', import: '*', limit: '4.4 kB' },
   {
     name: 'All components, with GSAP and the plugins they use',
     path: 'dist/index.js',
