@@ -21,6 +21,7 @@
 | `SplitHeadline` | The heading is never split. It is shown as rendered.                             |
 | `LogoMarquee`   | A static list of logos that wraps onto more rows. No copies and no pause button. |
 | `DrawPath`      | The SVG is shown fully drawn. No dashes, no ScrollTrigger.                       |
+| `ParallaxMedia` | A still, centered crop. No ScrollTrigger.                                        |
 
 - When the setting changes while the page is open, GSAP reverts the full-motion branch and runs the reduced-motion one, so hidden content appears and a counter jumps to its final value without a reload.
 

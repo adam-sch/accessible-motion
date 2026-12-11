@@ -14,6 +14,7 @@ React components for the scroll animations marketing sites ask for, built on [GS
 | `SplitHeadline` | Animates a heading in, word by word or line by line.                                   | The heading is never split.                                        |
 | `LogoMarquee`   | A continuously scrolling strip of logos, with a pause button.                          | A static list of logos that wraps onto more rows.                  |
 | `DrawPath`      | Draws an SVG's strokes when it scrolls into view, once or tied to the scroll position. | The SVG is shown fully drawn.                                      |
+| `ParallaxMedia` | An image or video that drifts slightly as the page scrolls past it.                    | A still, centered crop.                                            |
 
 All of them share the same rules:
 
@@ -79,6 +80,8 @@ The components are client components (`'use client'`) with serializable props, s
 
 `DrawPath` renders an `<svg>` around the shapes you pass and takes any SVG attribute. Without a `title` it is decorative (`aria-hidden`, not focusable); with `title`, and optionally `description`, it is an image with that name and description. It also takes `selector` (the shapes to draw, default every path, line, polyline, polygon, rect, circle and ellipse), `duration` (default `1.5`), `delay`, `stagger`, `scrub` (draw with the scroll position instead of once), `threshold` and `initiallyVisible`.
 
+`ParallaxMedia` wraps one image, picture or video, which it stretches to cover its frame. Give the frame a size with `aspectRatio` (such as `'16 / 9'`) or your own styles. `strength` (default `0.12`) is how far the media drifts, as a fraction of the frame's height; the media is that much taller than the frame, so no edge ever shows. The motion is tied to the scroll position, so nothing moves while the page is still.
+
 `CountUp` also takes `value`, `from` (default `0`), `decimals` (defaults to the decimals in `value`), `prefix`, `suffix`, `formatOptions` (passed to `Intl.NumberFormat`) and `locale` (default `'en-US'`, so the server and the browser format the number the same way).
 
 ## Architecture
@@ -115,7 +118,7 @@ Key decisions are recorded in [`docs/adr`](./docs/adr):
 src/
   Reveal/, Stagger/, CountUp/,   component, stories and tests for each
   SplitHeadline/, LogoMarquee/,
-  DrawPath/
+  DrawPath/, ParallaxMedia/
   internal/motion.ts             matchMedia conditions, ScrollTrigger setup, viewport helpers
   internal/use-scroll-reveal.ts  shared hook behind Reveal and Stagger
   internal/visually-hidden.ts    screen-reader-only style
@@ -157,6 +160,7 @@ GitHub Actions runs on every pull request and on pushes to `main`:
   - after hydration, nothing that was painted on screen is hidden again, and the layout-shift score is 0;
   - mid-count, the accessibility tree only contains `CountUp`'s final values;
   - `LogoMarquee` moves, stops with its pause button and on hover, stays still under reduced motion, shows every logo unclipped without JavaScript, and exposes only one list;
+  - `ParallaxMedia` drifts with the scroll position without uncovering its frame, is still under reduced motion, and covers its frame without JavaScript;
   - `DrawPath`'s chart is an image with a name and description, draws in on scroll, and is fully drawn with reduced motion or without JavaScript;
   - while split, `SplitHeadline` is one heading with its full text in the accessibility tree, and passes axe;
   - axe passes on the hydrated page and on the page without its script.
@@ -173,8 +177,9 @@ Budgets are set per component in [`.size-limit.js`](./.size-limit.js) and checke
 | `DrawPath`                                                           | 858 B    | 1 kB    |
 | `SplitHeadline`                                                      | 817 B    | 1 kB    |
 | `LogoMarquee`                                                        | 1.66 kB  | 1.9 kB  |
-| All components                                                       | 3.55 kB  | 4.1 kB  |
-| All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 47.52 kB | 52 kB   |
+| `ParallaxMedia`                                                      | 666 B    | 800 B   |
+| All components                                                       | 3.79 kB  | 4.4 kB  |
+| All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 47.72 kB | 52 kB   |
 
 ## Roadmap
 

@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format is based on 
 - `SplitHeadline`: animates a heading in by word or by line with SplitText. Screen readers read the whole heading while it is split, and the original markup is restored once it has animated.
 - `LogoMarquee`: a continuously scrolling logo strip that pauses on hover, on focus, off screen, and with a visible pause button. Copies are `aria-hidden` and `inert`; with reduced motion and without JavaScript it is a static, wrapping list.
 - `DrawPath`: draws an SVG's strokes on scroll with DrawSVG, once or scrubbed. Decorative SVGs are `aria-hidden`; with a `title` (and optional `description`) the SVG is an image with a name and description.
+- `ParallaxMedia`: an image or video that drifts slightly with the scroll position inside a fixed, clipped frame. Still under reduced motion and without JavaScript.
 - A reduced-motion branch for each component through `gsap.matchMedia()`, switched live when the OS setting changes.
 - Server-rendered final states, with no flash on hydration for content already on screen.
 - Storybook with the a11y addon, interaction tests, and Playwright tests for reduced motion, JavaScript disabled, hydration and layout shift.
