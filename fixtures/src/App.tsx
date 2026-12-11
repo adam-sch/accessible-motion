@@ -1,4 +1,4 @@
-import { CountUp, LogoMarquee, Reveal, SplitHeadline, Stagger } from 'accessible-motion';
+import { CountUp, DrawPath, LogoMarquee, Reveal, SplitHeadline, Stagger } from 'accessible-motion';
 import { useEffect } from 'react';
 
 import { SAMPLE_COMPANIES, SampleLogo } from '../../test/sample-logos';
@@ -106,6 +106,21 @@ export function App() {
               </dd>
             </div>
           </dl>
+        </section>
+
+        <section className="growth" aria-labelledby="growth-title">
+          <h2 id="growth-title">Usage grows with the team</h2>
+          <p className="sample-note">Sample data for a fictional company.</p>
+          <DrawPath
+            data-testid="growth-chart"
+            className="growth-chart"
+            viewBox="0 0 400 200"
+            title="Weekly active builders, sample data"
+            description="Weekly active builders rise steadily from about 20 in January to about 60 in June."
+          >
+            <path className="growth-axis" d="M40 10 V170 H390" />
+            <path className="growth-line" d="M40 150 L110 140 L180 120 L250 90 L320 60 L390 30" />
+          </DrawPath>
         </section>
 
         <section className="story" aria-labelledby="story-title">

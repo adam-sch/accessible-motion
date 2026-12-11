@@ -204,6 +204,58 @@ test.describe('server-rendered fixture page', () => {
     }
   });
 
+  test.describe('drawn chart', () => {
+    const name = 'Weekly active builders, sample data';
+    const description =
+      'Weekly active builders rise steadily from about 20 in January to about 60 in June.';
+
+    /** Dash patterns left on the chart's strokes; empty means fully drawn as authored. */
+    const dashes = (page: Page) =>
+      page
+        .getByTestId('growth-chart')
+        .locator('path')
+        .evaluateAll((paths) =>
+          paths.map((path) => getComputedStyle(path).strokeDasharray).filter((d) => d !== 'none'),
+        );
+
+    test.describe('with full motion', () => {
+      test.use({ reducedMotion: 'no-preference' });
+
+      test('is an image with a name and description, drawn in on scroll', async ({ page }) => {
+        await openHydrated(page);
+        const chart = page.getByRole('img', { name });
+        await expect(chart).toHaveAccessibleDescription(description);
+
+        // Below the fold, the strokes wait to be drawn.
+        expect(await dashes(page)).toHaveLength(2);
+
+        await chart.scrollIntoViewIfNeeded();
+        await expect.poll(() => dashes(page), { timeout: 5000 }).toEqual([]);
+      });
+    });
+
+    test.describe('with prefers-reduced-motion: reduce', () => {
+      test.use({ reducedMotion: 'reduce' });
+
+      test('is fully drawn without scrolling', async ({ page }) => {
+        await openHydrated(page);
+        expect(await dashes(page)).toEqual([]);
+      });
+    });
+
+    test.describe('with JavaScript disabled', () => {
+      test.use({ javaScriptEnabled: false });
+
+      test('is fully drawn, with its name and description', async ({ page }) => {
+        await page.goto(FIXTURE_URL);
+        const chart = page.getByRole('img', { name });
+        await expect(chart).toHaveAccessibleDescription(description);
+        await expect(chart.locator('path').first()).toHaveCSS('stroke-dasharray', 'none');
+        await expect(chart.locator('path').last()).toHaveCSS('stroke-dasharray', 'none');
+      });
+    });
+  });
+
   test.describe('split headline', () => {
     test.use({ reducedMotion: 'no-preference' });
 

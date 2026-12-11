@@ -172,3 +172,27 @@ main > section.band {
   margin-top: 1.5rem;
   color: var(--heading);
 }
+
+.growth-chart {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+}
+
+.growth-axis,
+.growth-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.growth-axis {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.growth-line {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
