@@ -115,6 +115,18 @@ export function DeployStatus() {
 
 It takes `src` (a `.lottie` or Lottie JSON URL) or `data` (Lottie JSON; keep it stable, because a new value loads it again), and `alt`, the text alternative on an element with `role="img"` (`''` hides a decorative animation). It also takes `aspectRatio` (default `'1 / 1'`), `autoplay` (default `true`), `loop` (default `true`), `speed`, `staticFrame` (the frame shown with reduced motion or before it plays: a number, `'first'` or `'last'`, the default), `poster` (shown until it loads and without JavaScript), `controls` (default `true`), `pauseLabel`, `playLabel` and `buttonClassName`. It plays only while it is on screen, and once paused with the button it stays paused. The player's script (21.66 kB) loads only when the animation is about one screen away ([ADR 0009](./docs/adr/0009-lottie-player-entry-point-and-loading.md)).
 
+## Demo page
+
+[`demo/`](./demo) is a small Next.js site: a landing page for Acme Cloud, a fictional company, that uses every component. It is a static export (`output: 'export'`) built against this package's build output, the way a site would install it. The page itself is a Server Component, and each animation component hydrates on its own. It serves the Lottie renderer from its own origin with `setWasmUrl()`.
+
+```sh
+pnpm demo         # builds the library, then runs the demo on http://localhost:3100
+pnpm build:demo   # static export in demo/out
+pnpm demo:budget  # checks the page's JavaScript budget
+```
+
+The budget covers every script file the built page loads before any interaction, brotli-compressed: 201.57 kB against a budget of 215 kB, almost all of it React, Next.js and GSAP. The Lottie player's 21.66 kB chunk loads later, once its animation is near the viewport, so it isn't counted. Playwright checks the built page too: axe after hydration, no console errors, nothing left mid-animation after scrolling through, every element final under reduced motion, readable text without JavaScript, and no `.wasm` request until the animation is near.
+
 ## Architecture
 
 ```mermaid
@@ -160,6 +172,7 @@ src/
   internal/use-scroll-reveal.ts  shared hook behind Reveal and Stagger
   internal/visually-hidden.ts    screen-reader-only style
 fixtures/                        pre-rendered sample page for end-to-end tests
+demo/                            Next.js demo page (static export)
 e2e/                             Playwright tests
 docs/adr/                        architecture decision records
 ```
@@ -176,12 +189,13 @@ pnpm check            # typecheck, lint, format check, unit + Storybook tests, b
 
 To see the reduced-motion behavior, turn on your OS setting or use Chrome DevTools (Rendering → Emulate CSS media feature `prefers-reduced-motion`). The stories update without a reload.
 
-End-to-end tests run in Playwright against the built Storybook and a small server-rendered fixture page:
+End-to-end tests run in Playwright against the built Storybook, a small server-rendered fixture page and the demo page:
 
 ```sh
 pnpm exec playwright install chromium   # first run only
 pnpm build-storybook
 pnpm build:fixture
+pnpm build:demo
 pnpm e2e
 ```
 
@@ -189,9 +203,9 @@ pnpm e2e
 
 GitHub Actions runs on every pull request and on pushes to `main`:
 
-- **Typecheck, lint, build and size:** `tsc` (strict), ESLint (typescript-eslint strict type-checked, react-hooks, jsx-a11y, Storybook), Prettier, the tsdown build with publint, and `size-limit`.
+- **Typecheck, lint, build and size:** `tsc` (strict), ESLint (typescript-eslint strict type-checked, react-hooks, jsx-a11y, Storybook), Prettier, the tsdown build with publint, `size-limit`, and the demo page build with its JavaScript budget.
 - **Unit and Storybook tests:** Vitest in Chromium (browser mode). Unit tests cover server markup, scroll behavior, reduced motion (emulated through the Chrome DevTools Protocol, including switching it on mid-animation), keyboard focus, layout stability and cleanup on unmount, all under React Strict Mode. Every story runs as a test: its play function plus an axe scan that fails on any violation.
-- **End-to-end tests:** Playwright against the built Storybook and the pre-rendered fixture page:
+- **End-to-end tests:** Playwright against the built Storybook, the pre-rendered fixture page and the built demo page:
   - every story, with `reducedMotion: 'reduce'` and with full motion, ends with nothing transparent or transformed;
   - with JavaScript disabled, and when the app script fails to load, all content is readable;
   - after hydration, nothing that was painted on screen is hidden again, and the layout-shift score is 0;
