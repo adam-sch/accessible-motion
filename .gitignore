@@ -20,3 +20,7 @@ test-results/
 # Built end-to-end fixture
 fixtures/.ssr/
 .vitest/
+
+# Demo page
+demo/next-env.d.ts
+demo/public/dotlottie-player.wasm

@@ -64,6 +64,9 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build --quiet",
     "build:fixture": "node scripts/build-fixture.ts",
+    "build:demo": "pnpm build && pnpm --filter accessible-motion-demo build",
+    "demo": "pnpm build && pnpm --filter accessible-motion-demo dev",
+    "demo:budget": "pnpm --filter accessible-motion-demo budget",
     "e2e": "playwright test",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm size"
   },

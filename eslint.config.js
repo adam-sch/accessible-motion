@@ -13,6 +13,9 @@ export default defineConfig([
     'dist',
     'storybook-static',
     'fixtures/dist',
+    'demo/.next',
+    'demo/out',
+    'demo/next-env.d.ts',
     'playwright-report',
     'test-results',
     'coverage',
@@ -39,7 +42,13 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.node } },
   },
   {
-    files: ['scripts/**', '*.config.ts', 'fixtures/vite.config.ts'],
+    files: [
+      'scripts/**',
+      'demo/scripts/**',
+      '*.config.ts',
+      'fixtures/vite.config.ts',
+      'demo/next.config.ts',
+    ],
     languageOptions: { globals: { ...globals.node } },
   },
 

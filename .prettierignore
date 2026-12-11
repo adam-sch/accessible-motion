@@ -1,6 +1,9 @@
 dist
 storybook-static
 fixtures/dist
+demo/.next
+demo/out
+demo/next-env.d.ts
 playwright-report
 test-results
 coverage
