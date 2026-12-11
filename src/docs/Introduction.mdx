@@ -17,6 +17,8 @@ Every component follows the same rules:
   between them when the operating system setting changes.
 - **No layout shift.** Only `transform` and `opacity` are animated, plus stroke
   dashes in `DrawPath`, which repaint a stroke without moving anything.
+- **No scroll-jacking.** The page always scrolls natively. `PinnedSteps` uses CSS
+  `position: sticky`, not a pinned or snapped ScrollTrigger.
 - **Motion can be paused.** `LogoMarquee`, which keeps moving, pauses on hover,
   on focus and off screen, and has a visible pause button.
 - **Cleaned up on unmount.** Animations and ScrollTriggers are created inside

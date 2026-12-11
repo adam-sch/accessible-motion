@@ -10,3 +10,4 @@ Short records of decisions that shape how the components work. Each one lists th
 | [0004](./0004-test-in-a-real-browser.md)          | Test animation behavior in a real browser                                                 |
 | [0005](./0005-split-text-screen-reader-copy.md)   | Split headings keep a visually hidden copy of their text for screen readers               |
 | [0006](./0006-logo-marquee-layout-and-pausing.md) | `LogoMarquee` picks its layout in CSS and pauses on hover, focus, off screen and a button |
+| [0007](./0007-pinned-steps-with-css-sticky.md)    | `PinnedSteps` uses CSS sticky positioning and native scrolling, not ScrollTrigger pinning |

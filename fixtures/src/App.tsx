@@ -3,6 +3,7 @@ import {
   DrawPath,
   LogoMarquee,
   ParallaxMedia,
+  PinnedSteps,
   Reveal,
   SplitHeadline,
   Stagger,
@@ -11,6 +12,7 @@ import { useEffect } from 'react';
 
 import { SAMPLE_COMPANIES, SampleLogo } from '../../test/sample-logos';
 import { SAMPLE_IMAGE, SAMPLE_IMAGE_ALT } from '../../test/sample-media';
+import { SAMPLE_STEPS } from '../../test/sample-steps';
 
 // Sample content for a fictional company. None of these names, figures or
 // quotes describe a real product.
@@ -136,6 +138,11 @@ export function App() {
             <path className="growth-axis" d="M40 10 V170 H390" />
             <path className="growth-line" d="M40 150 L110 140 L180 120 L250 90 L320 60 L390 30" />
           </DrawPath>
+        </section>
+
+        <section className="how" aria-labelledby="how-title">
+          <h2 id="how-title">From spreadsheet to app in three steps</h2>
+          <PinnedSteps data-testid="steps" steps={SAMPLE_STEPS} />
         </section>
 
         <section className="story" aria-labelledby="story-title">
