@@ -34,6 +34,11 @@ export default defineConfig({
         },
         test: {
           name: 'unit',
+          // Tests emulate prefers-reduced-motion through the Chrome DevTools
+          // Protocol, which applies to the whole browser tab, so it leaks into
+          // anything running beside them. Finish the unit tests before the
+          // story tests start.
+          sequence: { groupOrder: 0 },
           include: ['src/**/*.test.{ts,tsx}'],
           setupFiles: ['./vitest.setup.ts'],
           browser: chromium(),
@@ -45,6 +50,7 @@ export default defineConfig({
         plugins: [storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') })],
         test: {
           name: 'storybook',
+          sequence: { groupOrder: 1 },
           browser: chromium(),
         },
       },
