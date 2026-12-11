@@ -24,10 +24,11 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Build first: the demo page imports the library's build output.
+      - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm format:check
-      - run: pnpm build
       - run: pnpm size
       # The Next.js demo page, built from the library's output, and its
       # JavaScript budget.

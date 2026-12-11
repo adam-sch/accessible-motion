@@ -34,7 +34,9 @@ export default defineConfig({
     },
     {
       // Requires `pnpm build:demo` first.
-      command: 'pnpm exec vite preview --outDir demo/out --port 4793 --strictPort',
+      // Rooted in demo/, so it doesn't share Vite's per-project lock with the
+      // Storybook server.
+      command: 'pnpm exec vite preview demo --outDir out --port 4793 --strictPort',
       url: DEMO_URL,
       reuseExistingServer: false,
     },
