@@ -105,6 +105,10 @@ export function DrawPath({
         gsap.from(shapes, {
           drawSVG: 0,
           ease: scrub ? 'none' : 'power1.inOut',
+          // Write the starting state now, before the first paint, instead of
+          // GSAP's default of batching it to the end of the tick.
+          lazy: false,
+
           duration,
           delay: scrub ? 0 : delay,
           stagger,

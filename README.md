@@ -225,19 +225,19 @@ Budgets are set per component in [`.size-limit.js`](./.size-limit.js) and checke
 
 | Import                                                               | Size     | Budget  |
 | -------------------------------------------------------------------- | -------- | ------- |
-| `Reveal`                                                             | 772 B    | 900 B   |
-| `Stagger`                                                            | 784 B    | 900 B   |
+| `Reveal`                                                             | 776 B    | 900 B   |
+| `Stagger`                                                            | 785 B    | 900 B   |
 | `CountUp`                                                            | 1.09 kB  | 1.25 kB |
-| `DrawPath`                                                           | 858 B    | 1 kB    |
+| `DrawPath`                                                           | 864 B    | 1 kB    |
 | `InteractiveDiagram`                                                 | 982 B    | 1.1 kB  |
-| `SplitHeadline`                                                      | 817 B    | 1 kB    |
+| `SplitHeadline`                                                      | 819 B    | 1 kB    |
 | `LogoMarquee`                                                        | 1.66 kB  | 1.9 kB  |
 | `ParallaxMedia`                                                      | 666 B    | 800 B   |
 | `PinnedSteps`                                                        | 1.05 kB  | 1.25 kB |
 | All components                                                       | 4.97 kB  | 5.7 kB  |
 | `LottiePlayer` (from `accessible-motion/lottie`)                     | 1.49 kB  | 1.7 kB  |
 | The dotLottie player script, loaded on demand                        | 21.66 kB | 24 kB   |
-| All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 48.92 kB | 52 kB   |
+| All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 48.95 kB | 52 kB   |
 
 ## Roadmap
 
