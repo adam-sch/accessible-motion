@@ -1,4 +1,5 @@
 export { CountUp, type CountUpProps } from './CountUp/CountUp';
+export { LogoMarquee, type LogoMarqueeProps } from './LogoMarquee/LogoMarquee';
 export { Reveal, type RevealElement, type RevealProps } from './Reveal/Reveal';
 export {
   type SplitBy,

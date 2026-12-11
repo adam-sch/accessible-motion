@@ -157,3 +157,18 @@ main > section.band {
   text-align: center;
   min-height: 60vh;
 }
+
+.customers {
+  padding-block: 2rem;
+  text-align: center;
+}
+
+.customers h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.customers [data-am-marquee] {
+  margin-top: 1.5rem;
+  color: var(--heading);
+}

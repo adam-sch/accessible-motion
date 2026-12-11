@@ -105,6 +105,105 @@ test.describe('server-rendered fixture page', () => {
     });
   });
 
+  test.describe('logo marquee', () => {
+    const logos = (page: Page) => page.getByTestId('logos');
+    const track = (page: Page) => logos(page).locator('[data-am-marquee-track]');
+    const offset = (page: Page) =>
+      track(page).evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+
+    async function moves(page: Page): Promise<boolean> {
+      const before = await offset(page);
+      await page.waitForTimeout(200);
+      return (await offset(page)) !== before;
+    }
+
+    const list = `
+      - list "Teams building on Acme Cloud":
+        - listitem:
+          - img "Sample Freight"
+        - listitem:
+          - img "Demo Bank"
+        - listitem:
+          - img "Placeholder Labs"
+        - listitem:
+          - img "Example Air"
+        - listitem:
+          - img "Mock Media"
+        - listitem:
+          - img "Fictional Foods"
+    `;
+
+    test.describe('with full motion', () => {
+      test.use({ reducedMotion: 'no-preference' });
+
+      test('moves, exposes one list, and the button pauses it', async ({ page }) => {
+        await openHydrated(page);
+        // Keep the pointer away from the strip: hovering pauses it.
+        await page.mouse.move(0, 0);
+
+        await expect.poll(() => moves(page)).toBe(true);
+        await expect(logos(page)).toMatchAriaSnapshot(list);
+        await expect(logos(page).getByRole('button', { name: 'Pause logos' })).toBeVisible();
+
+        await logos(page).getByRole('button', { name: 'Pause logos' }).click();
+        await expect(logos(page).getByRole('button', { name: 'Play logos' })).toBeVisible();
+        expect(await moves(page)).toBe(false);
+
+        await logos(page).getByRole('button', { name: 'Play logos' }).click();
+        await expect.poll(() => moves(page)).toBe(true);
+      });
+
+      test('pauses while the pointer is over the logos', async ({ page }) => {
+        await openHydrated(page);
+        await page.mouse.move(0, 0);
+        await expect.poll(() => moves(page)).toBe(true);
+
+        const box = await logos(page).locator('[data-am-marquee-viewport]').boundingBox();
+        if (!box) throw new Error('Marquee is not rendered');
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        expect(await moves(page)).toBe(false);
+      });
+    });
+
+    test.describe('with prefers-reduced-motion: reduce', () => {
+      test.use({ reducedMotion: 'reduce' });
+
+      test('is a static list with every logo on screen and no button', async ({ page }) => {
+        await openHydrated(page);
+        await page.mouse.move(0, 0);
+
+        expect(await moves(page)).toBe(false);
+        await expect(logos(page)).toMatchAriaSnapshot(list);
+        await expect(logos(page).getByRole('button')).toHaveCount(0);
+        await expectAllLogosInView(page);
+      });
+    });
+
+    test.describe('with JavaScript disabled', () => {
+      test.use({ javaScriptEnabled: false });
+
+      test('shows every logo, unclipped', async ({ page }) => {
+        await page.goto(FIXTURE_URL);
+        await expectAllLogosInView(page);
+      });
+    });
+
+    /** Every logo lies inside the strip's visible area, so none is clipped. */
+    async function expectAllLogosInView(page: Page) {
+      const viewport = await logos(page).locator('[data-am-marquee-viewport]').boundingBox();
+      if (!viewport) throw new Error('Marquee is not rendered');
+      const images = await logos(page).getByRole('img').all();
+      expect(images).toHaveLength(6);
+      for (const image of images) {
+        const box = await image.boundingBox();
+        expect(box?.x).toBeGreaterThanOrEqual(viewport.x);
+        expect((box?.x ?? Infinity) + (box?.width ?? 0)).toBeLessThanOrEqual(
+          viewport.x + viewport.width,
+        );
+      }
+    }
+  });
+
   test.describe('split headline', () => {
     test.use({ reducedMotion: 'no-preference' });
 

@@ -3,6 +3,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 /**
  * Describes every element under `selector` that is not in its final, resting
  * state: partly or fully transparent, or still moved by a transform.
+ * Continuous animations, which have no final state, are skipped.
  * Requires page JavaScript (Playwright runs it in the page).
  */
 export function unfinishedElements(page: Page, selector = 'main'): Promise<string[]> {
@@ -12,7 +13,11 @@ export function unfinishedElements(page: Page, selector = 'main'): Promise<strin
       return `<${el.tagName.toLowerCase()}> "${text}"`;
     };
     const unfinished: string[] = [];
+    // A moving LogoMarquee never settles: it has no final position, only
+    // "moving" or "paused". Its own tests cover it.
+    const continuous = '[data-am-marquee-track], [data-am-marquee-track] *';
     for (const el of [root, ...root.querySelectorAll('*')]) {
+      if (el.matches(continuous)) continue;
       const style = getComputedStyle(el);
       if (style.opacity !== '1') unfinished.push(`${describe(el)} opacity ${style.opacity}`);
       if (style.transform !== 'none')
