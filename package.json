@@ -1,0 +1,105 @@
+{
+  "name": "accessible-motion",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Accessible, server-safe GSAP animation components for React marketing sites.",
+  "keywords": [
+    "react",
+    "gsap",
+    "scrolltrigger",
+    "animation",
+    "accessibility",
+    "reduced-motion",
+    "ssr"
+  ],
+  "license": "MIT",
+  "author": "Adam Schlabach",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adam-sch/accessible-motion.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "peerDependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.13.0",
+    "react": "^19.0.0"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:storybook": "vitest run --project storybook",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build --quiet",
+    "build:fixture": "node scripts/build-fixture.ts",
+    "e2e": "playwright test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/compat": "2.1.1",
+    "@eslint/js": "10.0.1",
+    "@gsap/react": "2.1.2",
+    "@playwright/test": "1.63.0",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/addon-vitest": "11.0.2",
+    "@storybook/react-vite": "11.0.2",
+    "@types/node": "^22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-storybook": "11.0.2",
+    "globals": "17.15.0",
+    "gsap": "3.15.1",
+    "playwright": "1.63.0",
+    "prettier": "3.10.2",
+    "publint": "0.3.25",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "11.0.2",
+    "tsdown": "0.23.8",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "vitest-browser-react": "2.3.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ],
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "eslint-plugin-jsx-a11y>eslint": "10"
+      }
+    }
+  }
+}
