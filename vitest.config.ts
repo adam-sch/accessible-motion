@@ -15,6 +15,10 @@ function chromium() {
   };
 }
 
+// `pnpm test` runs the two projects one after the other, in separate
+// processes. Run together they share browser state (emulated media from the
+// Chrome DevTools Protocol, viewport size), and scroll-triggered tests in one
+// project would see the other's settings.
 export default defineConfig({
   test: {
     projects: [
@@ -34,11 +38,6 @@ export default defineConfig({
         },
         test: {
           name: 'unit',
-          // Tests emulate prefers-reduced-motion through the Chrome DevTools
-          // Protocol, which applies to the whole browser tab, so it leaks into
-          // anything running beside them. Finish the unit tests before the
-          // story tests start.
-          sequence: { groupOrder: 0 },
           include: ['src/**/*.test.{ts,tsx}'],
           setupFiles: ['./vitest.setup.ts'],
           browser: chromium(),
@@ -50,7 +49,6 @@ export default defineConfig({
         plugins: [storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') })],
         test: {
           name: 'storybook',
-          sequence: { groupOrder: 1 },
           browser: chromium(),
         },
       },
