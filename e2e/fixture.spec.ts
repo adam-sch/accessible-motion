@@ -204,6 +204,68 @@ test.describe('server-rendered fixture page', () => {
     }
   });
 
+  test.describe('parallax media', () => {
+    const frame = (page: Page) => page.getByTestId('parallax');
+    const layer = (page: Page) => frame(page).locator('[data-am-parallax-layer]');
+
+    /** The layer's vertical offset, and whether it still covers the whole frame. */
+    const measure = (page: Page) =>
+      layer(page).evaluate((el) => {
+        const outer = (el.parentElement as HTMLElement).getBoundingClientRect();
+        const inner = el.getBoundingClientRect();
+        return {
+          offset: new DOMMatrix(getComputedStyle(el).transform).m42,
+          covers: inner.top <= outer.top + 0.5 && inner.bottom >= outer.bottom - 0.5,
+        };
+      });
+
+    test.describe('with full motion', () => {
+      test.use({ reducedMotion: 'no-preference' });
+
+      test('drifts with the scroll position and never uncovers the frame', async ({ page }) => {
+        await openHydrated(page);
+        const offsets: number[] = [];
+        for (const block of ['end', 'center', 'start'] as const) {
+          await frame(page).evaluate((el, b) => {
+            el.scrollIntoView({ block: b });
+          }, block);
+          await page.waitForTimeout(100);
+          const { offset, covers } = await measure(page);
+          expect(covers).toBe(true);
+          offsets.push(offset);
+        }
+        expect(offsets[0]).toBeLessThan(offsets[1] as number);
+        expect(offsets[1]).toBeLessThan(offsets[2] as number);
+      });
+    });
+
+    test.describe('with prefers-reduced-motion: reduce', () => {
+      test.use({ reducedMotion: 'reduce' });
+
+      test('is still while the page scrolls', async ({ page }) => {
+        await openHydrated(page);
+        await scrollThroughPage(page);
+        await expect(layer(page)).toHaveCSS('transform', 'none');
+      });
+    });
+
+    test.describe('with JavaScript disabled', () => {
+      test.use({ javaScriptEnabled: false });
+
+      test('shows the image covering its frame', async ({ page }) => {
+        await page.goto(FIXTURE_URL);
+        const image = page.getByRole('img', { name: 'Illustrated hills under an orange sun' });
+        await expect(image).toBeVisible();
+        const outer = await frame(page).boundingBox();
+        const inner = await image.boundingBox();
+        expect(inner?.y).toBeLessThanOrEqual(outer?.y ?? 0);
+        expect((inner?.y ?? 0) + (inner?.height ?? 0)).toBeGreaterThanOrEqual(
+          (outer?.y ?? 0) + (outer?.height ?? 0),
+        );
+      });
+    });
+  });
+
   test.describe('drawn chart', () => {
     const name = 'Weekly active builders, sample data';
     const description =

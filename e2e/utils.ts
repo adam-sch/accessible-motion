@@ -13,9 +13,15 @@ export function unfinishedElements(page: Page, selector = 'main'): Promise<strin
       return `<${el.tagName.toLowerCase()}> "${text}"`;
     };
     const unfinished: string[] = [];
-    // A moving LogoMarquee never settles: it has no final position, only
-    // "moving" or "paused". Its own tests cover it.
-    const continuous = '[data-am-marquee-track], [data-am-marquee-track] *';
+    // Some motion has no final state: a moving LogoMarquee is either moving
+    // or paused, and ParallaxMedia's position follows the scroll position.
+    // Their own tests cover them.
+    const continuous = [
+      '[data-am-marquee-track]',
+      '[data-am-marquee-track] *',
+      '[data-am-parallax-layer]',
+      '[data-am-parallax-layer] *',
+    ].join(', ');
     for (const el of [root, ...root.querySelectorAll('*')]) {
       if (el.matches(continuous)) continue;
       const style = getComputedStyle(el);
