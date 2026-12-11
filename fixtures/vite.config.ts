@@ -8,9 +8,16 @@ export default defineConfig({
   root: import.meta.dirname,
   plugins: [react()],
   resolve: {
-    alias: {
-      'accessible-motion': new URL('../src/index.ts', import.meta.url).pathname,
-    },
+    alias: [
+      {
+        find: /^accessible-motion\/lottie$/,
+        replacement: new URL('../src/lottie.ts', import.meta.url).pathname,
+      },
+      {
+        find: /^accessible-motion$/,
+        replacement: new URL('../src/index.ts', import.meta.url).pathname,
+      },
+    ],
   },
   build: {
     outDir: 'dist',

@@ -422,6 +422,80 @@ test.describe('server-rendered fixture page', () => {
     });
   });
 
+  test.describe('lottie player', () => {
+    const player = (page: Page) => page.getByTestId('lottie');
+    const name = 'An orange status light rising and falling while a deploy runs';
+
+    test.describe('with full motion', () => {
+      test.use({ reducedMotion: 'no-preference' });
+
+      test('loads the player only near the viewport, from this site, then plays', async ({
+        page,
+      }) => {
+        const requests: string[] = [];
+        page.on('request', (request) => requests.push(request.url()));
+        await openHydrated(page);
+        expect(requests.filter((url) => url.endsWith('.wasm'))).toEqual([]);
+
+        await player(page).scrollIntoViewIfNeeded();
+        await expect(player(page)).toHaveAttribute('data-playing', '', { timeout: 10_000 });
+        const origin = new URL(page.url()).origin;
+        const wasm = requests.filter((url) => url.endsWith('.wasm'));
+        expect(wasm).toHaveLength(1);
+        expect(wasm.every((url) => url.startsWith(origin))).toBe(true);
+        await expect(player(page).getByRole('img', { name })).toBeVisible();
+      });
+
+      test('the button pauses it, and scrolling away pauses it too', async ({ page }) => {
+        await openHydrated(page);
+        await player(page).scrollIntoViewIfNeeded();
+        await expect(player(page)).toHaveAttribute('data-playing', '', { timeout: 10_000 });
+
+        await page.evaluate(() => {
+          window.scrollTo(0, 0);
+        });
+        await expect(player(page)).not.toHaveAttribute('data-playing');
+
+        await player(page).scrollIntoViewIfNeeded();
+        await expect(player(page)).toHaveAttribute('data-playing', '');
+        await player(page).getByRole('button', { name: 'Pause animation' }).click();
+        await expect(player(page)).not.toHaveAttribute('data-playing');
+        await expect(player(page).getByRole('button', { name: 'Play animation' })).toBeVisible();
+      });
+    });
+
+    test.describe('with prefers-reduced-motion: reduce', () => {
+      test.use({ reducedMotion: 'reduce' });
+
+      test('stays still until the play button is pressed', async ({ page }) => {
+        await openHydrated(page);
+        await player(page).scrollIntoViewIfNeeded();
+        const play = player(page).getByRole('button', { name: 'Play animation' });
+        await expect(play).toBeVisible();
+        await expect(player(page).locator('canvas')).toBeAttached({ timeout: 10_000 });
+        await page.waitForTimeout(500);
+        await expect(player(page)).not.toHaveAttribute('data-playing');
+
+        await play.click();
+        await expect(player(page)).toHaveAttribute('data-playing', '');
+      });
+    });
+
+    test.describe('with JavaScript disabled', () => {
+      test.use({ javaScriptEnabled: false });
+
+      test('shows the poster in a sized frame, with its text alternative', async ({ page }) => {
+        await page.goto(FIXTURE_URL);
+        await expect(player(page).getByRole('img', { name })).toBeAttached();
+        await expect(player(page).locator('[data-am-lottie-poster] img')).toBeVisible();
+        await expect(player(page).getByRole('button')).toHaveCount(0);
+        const box = await player(page).boundingBox();
+        expect(box?.height).toBeGreaterThan(0);
+        expect(box?.height).toBeCloseTo(box?.width ?? 0, 0);
+      });
+    });
+  });
+
   test.describe('drawn chart', () => {
     const name = 'Weekly active builders, sample data';
     const description =
