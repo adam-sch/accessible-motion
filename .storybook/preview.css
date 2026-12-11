@@ -101,3 +101,8 @@ a {
 .display-heading.narrow {
   max-width: 18rem;
 }
+
+.marquee {
+  padding-block: 1rem;
+  color: var(--am-heading);
+}
