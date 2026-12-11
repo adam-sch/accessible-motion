@@ -135,3 +135,12 @@ a {
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+
+.parallax {
+  max-width: 40rem;
+  border-radius: 0.5rem;
+}
+
+.parallax--wide {
+  max-width: none;
+}
