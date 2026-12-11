@@ -14,6 +14,7 @@ import {
 } from 'react';
 
 import { MOTION_CONDITIONS, type MotionConditions } from '../internal/motion';
+import { PlayPauseIcon } from '../internal/play-pause-icon';
 import { visuallyHidden } from '../internal/visually-hidden';
 
 export interface LogoMarqueeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
@@ -268,18 +269,5 @@ export function LogoMarquee({
         </button>
       )}
     </div>
-  );
-}
-
-/** Two bars while playing (press to pause), a triangle while paused (press to play). */
-function PlayPauseIcon({ playing }: { playing: boolean }): ReactElement {
-  return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16">
-      {playing ? (
-        <path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor" />
-      ) : (
-        <path d="M4 2l10 6-10 6z" fill="currentColor" />
-      )}
-    </svg>
   );
 }
