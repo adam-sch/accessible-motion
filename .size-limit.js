@@ -15,11 +15,17 @@ export default [
   { name: 'Stagger', path: 'dist/index.js', import: '{ Stagger }', limit: '900 B' },
   { name: 'CountUp', path: 'dist/index.js', import: '{ CountUp }', limit: '1.25 kB' },
   { name: 'DrawPath', path: 'dist/index.js', import: '{ DrawPath }', limit: '1 kB' },
+  {
+    name: 'InteractiveDiagram',
+    path: 'dist/index.js',
+    import: '{ InteractiveDiagram }',
+    limit: '1.1 kB',
+  },
   { name: 'LogoMarquee', path: 'dist/index.js', import: '{ LogoMarquee }', limit: '1.9 kB' },
   { name: 'ParallaxMedia', path: 'dist/index.js', import: '{ ParallaxMedia }', limit: '800 B' },
   { name: 'PinnedSteps', path: 'dist/index.js', import: '{ PinnedSteps }', limit: '1.25 kB' },
   { name: 'SplitHeadline', path: 'dist/index.js', import: '{ SplitHeadline }', limit: '1 kB' },
-  { name: 'All components', path: 'dist/index.js', import: '*', limit: '5 kB' },
+  { name: 'All components', path: 'dist/index.js', import: '*', limit: '5.7 kB' },
   {
     name: 'All components, with GSAP and the plugins they use',
     path: 'dist/index.js',
