@@ -3,7 +3,9 @@
 // Per-component checks measure this library's own code (minified + brotli).
 // React, gsap and @gsap/react are peer dependencies, so size-limit leaves
 // them out. The last check adds GSAP back in, to show what a site that
-// doesn't use GSAP yet would ship.
+// doesn't use GSAP yet would ship. Each component registers only the plugins
+// it needs (ScrollTrigger, SplitText, DrawSVG), so a site that imports fewer
+// components ships less.
 
 /** Keeps React external but bundles GSAP and its React hook. */
 const withGsap = (config) => ({ ...config, external: /^(react|react-dom)($|\/)/ });
@@ -12,12 +14,15 @@ export default [
   { name: 'Reveal', path: 'dist/index.js', import: '{ Reveal }', limit: '900 B' },
   { name: 'Stagger', path: 'dist/index.js', import: '{ Stagger }', limit: '900 B' },
   { name: 'CountUp', path: 'dist/index.js', import: '{ CountUp }', limit: '1.25 kB' },
-  { name: 'All components', path: 'dist/index.js', import: '*', limit: '1.85 kB' },
+  { name: 'DrawPath', path: 'dist/index.js', import: '{ DrawPath }', limit: '1 kB' },
+  { name: 'LogoMarquee', path: 'dist/index.js', import: '{ LogoMarquee }', limit: '1.9 kB' },
+  { name: 'SplitHeadline', path: 'dist/index.js', import: '{ SplitHeadline }', limit: '1 kB' },
+  { name: 'All components', path: 'dist/index.js', import: '*', limit: '4.1 kB' },
   {
-    name: 'All components, with GSAP and ScrollTrigger',
+    name: 'All components, with GSAP and the plugins they use',
     path: 'dist/index.js',
     import: '*',
     modifyRolldownConfig: withGsap,
-    limit: '45 kB',
+    limit: '52 kB',
   },
 ];

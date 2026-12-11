@@ -91,3 +91,47 @@ a {
   font-weight: 700;
   color: var(--am-accent);
 }
+
+.display-heading {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.display-heading.narrow {
+  max-width: 18rem;
+}
+
+.marquee {
+  padding-block: 1rem;
+  color: var(--am-heading);
+}
+
+.flourish,
+.chart {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.flourish path {
+  fill: none;
+  stroke: var(--am-highlight);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.chart-axis {
+  fill: none;
+  stroke: var(--am-muted);
+  stroke-width: 2;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--am-accent);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}

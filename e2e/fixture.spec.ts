@@ -105,6 +105,180 @@ test.describe('server-rendered fixture page', () => {
     });
   });
 
+  test.describe('logo marquee', () => {
+    const logos = (page: Page) => page.getByTestId('logos');
+    const track = (page: Page) => logos(page).locator('[data-am-marquee-track]');
+    const offset = (page: Page) =>
+      track(page).evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+
+    async function moves(page: Page): Promise<boolean> {
+      const before = await offset(page);
+      await page.waitForTimeout(200);
+      return (await offset(page)) !== before;
+    }
+
+    const list = `
+      - list "Teams building on Acme Cloud":
+        - listitem:
+          - img "Sample Freight"
+        - listitem:
+          - img "Demo Bank"
+        - listitem:
+          - img "Placeholder Labs"
+        - listitem:
+          - img "Example Air"
+        - listitem:
+          - img "Mock Media"
+        - listitem:
+          - img "Fictional Foods"
+    `;
+
+    test.describe('with full motion', () => {
+      test.use({ reducedMotion: 'no-preference' });
+
+      test('moves, exposes one list, and the button pauses it', async ({ page }) => {
+        await openHydrated(page);
+        // Keep the pointer away from the strip: hovering pauses it.
+        await page.mouse.move(0, 0);
+
+        await expect.poll(() => moves(page)).toBe(true);
+        await expect(logos(page)).toMatchAriaSnapshot(list);
+        await expect(logos(page).getByRole('button', { name: 'Pause logos' })).toBeVisible();
+
+        await logos(page).getByRole('button', { name: 'Pause logos' }).click();
+        await expect(logos(page).getByRole('button', { name: 'Play logos' })).toBeVisible();
+        expect(await moves(page)).toBe(false);
+
+        await logos(page).getByRole('button', { name: 'Play logos' }).click();
+        await expect.poll(() => moves(page)).toBe(true);
+      });
+
+      test('pauses while the pointer is over the logos', async ({ page }) => {
+        await openHydrated(page);
+        await page.mouse.move(0, 0);
+        await expect.poll(() => moves(page)).toBe(true);
+
+        const box = await logos(page).locator('[data-am-marquee-viewport]').boundingBox();
+        if (!box) throw new Error('Marquee is not rendered');
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        expect(await moves(page)).toBe(false);
+      });
+    });
+
+    test.describe('with prefers-reduced-motion: reduce', () => {
+      test.use({ reducedMotion: 'reduce' });
+
+      test('is a static list with every logo on screen and no button', async ({ page }) => {
+        await openHydrated(page);
+        await page.mouse.move(0, 0);
+
+        expect(await moves(page)).toBe(false);
+        await expect(logos(page)).toMatchAriaSnapshot(list);
+        await expect(logos(page).getByRole('button')).toHaveCount(0);
+        await expectAllLogosInView(page);
+      });
+    });
+
+    test.describe('with JavaScript disabled', () => {
+      test.use({ javaScriptEnabled: false });
+
+      test('shows every logo, unclipped', async ({ page }) => {
+        await page.goto(FIXTURE_URL);
+        await expectAllLogosInView(page);
+      });
+    });
+
+    /** Every logo lies inside the strip's visible area, so none is clipped. */
+    async function expectAllLogosInView(page: Page) {
+      const viewport = await logos(page).locator('[data-am-marquee-viewport]').boundingBox();
+      if (!viewport) throw new Error('Marquee is not rendered');
+      const images = await logos(page).getByRole('img').all();
+      expect(images).toHaveLength(6);
+      for (const image of images) {
+        const box = await image.boundingBox();
+        expect(box?.x).toBeGreaterThanOrEqual(viewport.x);
+        expect((box?.x ?? Infinity) + (box?.width ?? 0)).toBeLessThanOrEqual(
+          viewport.x + viewport.width,
+        );
+      }
+    }
+  });
+
+  test.describe('drawn chart', () => {
+    const name = 'Weekly active builders, sample data';
+    const description =
+      'Weekly active builders rise steadily from about 20 in January to about 60 in June.';
+
+    /** Dash patterns left on the chart's strokes; empty means fully drawn as authored. */
+    const dashes = (page: Page) =>
+      page
+        .getByTestId('growth-chart')
+        .locator('path')
+        .evaluateAll((paths) =>
+          paths.map((path) => getComputedStyle(path).strokeDasharray).filter((d) => d !== 'none'),
+        );
+
+    test.describe('with full motion', () => {
+      test.use({ reducedMotion: 'no-preference' });
+
+      test('is an image with a name and description, drawn in on scroll', async ({ page }) => {
+        await openHydrated(page);
+        const chart = page.getByRole('img', { name });
+        await expect(chart).toHaveAccessibleDescription(description);
+
+        // Below the fold, the strokes wait to be drawn.
+        expect(await dashes(page)).toHaveLength(2);
+
+        await chart.scrollIntoViewIfNeeded();
+        await expect.poll(() => dashes(page), { timeout: 5000 }).toEqual([]);
+      });
+    });
+
+    test.describe('with prefers-reduced-motion: reduce', () => {
+      test.use({ reducedMotion: 'reduce' });
+
+      test('is fully drawn without scrolling', async ({ page }) => {
+        await openHydrated(page);
+        expect(await dashes(page)).toEqual([]);
+      });
+    });
+
+    test.describe('with JavaScript disabled', () => {
+      test.use({ javaScriptEnabled: false });
+
+      test('is fully drawn, with its name and description', async ({ page }) => {
+        await page.goto(FIXTURE_URL);
+        const chart = page.getByRole('img', { name });
+        await expect(chart).toHaveAccessibleDescription(description);
+        await expect(chart.locator('path').first()).toHaveCSS('stroke-dasharray', 'none');
+        await expect(chart.locator('path').last()).toHaveCSS('stroke-dasharray', 'none');
+      });
+    });
+  });
+
+  test.describe('split headline', () => {
+    test.use({ reducedMotion: 'no-preference' });
+
+    const name = 'Built for the second year, not just the first week';
+
+    test('reads as one heading while split, and passes axe', async ({ page }) => {
+      await openHydrated(page);
+      const heading = page.getByTestId('story-title');
+
+      // Below the fold: split into hidden words, ready to animate.
+      await expect(heading.locator('[aria-hidden="true"]').first()).toBeAttached();
+      await expect(heading).toMatchAriaSnapshot(`- heading "${name}" [level=2]`);
+      const results = await new AxeBuilder({ page }).include('.story').analyze();
+      expect(results.violations).toEqual([]);
+
+      await heading.scrollIntoViewIfNeeded();
+
+      // Back to the server-rendered markup once it has animated.
+      await expect(heading).toHaveJSProperty('innerHTML', `<span>${name}</span>`);
+      await expect(heading).toMatchAriaSnapshot(`- heading "${name}" [level=2]`);
+    });
+  });
+
   test.describe('statistics', () => {
     test.use({ reducedMotion: 'no-preference' });
 
