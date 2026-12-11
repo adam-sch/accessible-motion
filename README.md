@@ -12,11 +12,13 @@ React components for the scroll animations marketing sites ask for, built on [GS
 | `Stagger`       | Animates its direct children in, one after another.           | Every child is shown in place.                                     |
 | `CountUp`       | Counts a statistic up to its value when it scrolls into view. | The final value is shown, with no counting.                        |
 | `SplitHeadline` | Animates a heading in, word by word or line by line.          | The heading is never split.                                        |
+| `LogoMarquee`   | A continuously scrolling strip of logos, with a pause button. | A static list of logos that wraps onto more rows.                  |
 
 All of them share the same rules:
 
 - **Readable without JavaScript.** The server renders the final state. Starting styles are applied on the client, inside `useGSAP()`, so nothing stays hidden if a script fails to load.
 - **No flash on hydration.** Content that is already on screen when a component mounts is left as it is. Only content below the fold animates.
+- **Motion can be paused.** `LogoMarquee`, the only component that keeps moving, pauses on hover, on focus and off screen, and has a visible pause button (WCAG 2.2.2). Its copies are `aria-hidden` and `inert` ([ADR 0006](./docs/adr/0006-logo-marquee-layout-and-pausing.md)).
 - **No layout shift.** Only `transform` and `opacity` animate, and `CountUp` reserves the width of its widest text.
 - **Keyboard-safe.** If focus moves into content that hasn't animated in yet, the animation finishes immediately.
 - **Screen readers get the real text.** `CountUp`'s changing digits are `aria-hidden`; a visually hidden copy of the final text is read instead. `SplitHeadline` does the same with its split words or lines, and restores the original markup once it has animated ([ADR 0005](./docs/adr/0005-split-text-screen-reader-copy.md)).
@@ -72,6 +74,8 @@ The components are client components (`'use client'`) with serializable props, s
 
 `SplitHeadline` takes its text as a string and renders the heading level you choose with `as` (default `'h2'`). It also takes `by` (`'words'`, the default, or `'lines'`), `mask` (slide each piece up from behind a clipping edge instead of fading it in), `duration` (default `0.6`), `stagger` (default `0.06` for words and `0.12` for lines), `delay`, `threshold` and `initiallyVisible`.
 
+`LogoMarquee` takes the logos as children (each becomes a list item) and a `label` for the list. It also takes `speed` (pixels per second, default `40`), `direction` (`'left'`, the default, or `'right'`), `gap` (a CSS length, default `'3rem'`), `pauseLabel` and `playLabel` (the button's accessible names, default `'Pause logos'` and `'Play logos'`) and `buttonClassName`.
+
 `CountUp` also takes `value`, `from` (default `0`), `decimals` (defaults to the decimals in `value`), `prefix`, `suffix`, `formatOptions` (passed to `Intl.NumberFormat`) and `locale` (default `'en-US'`, so the server and the browser format the number the same way).
 
 ## Architecture
@@ -102,11 +106,12 @@ Key decisions are recorded in [`docs/adr`](./docs/adr):
 - [0003: An explicit reduced-motion branch for every component](./docs/adr/0003-reduced-motion-branches.md)
 - [0004: Test animation behavior in a real browser](./docs/adr/0004-test-in-a-real-browser.md)
 - [0005: Split headings keep a visually hidden copy of their text](./docs/adr/0005-split-text-screen-reader-copy.md)
+- [0006: LogoMarquee picks its layout in CSS and pauses on every interaction](./docs/adr/0006-logo-marquee-layout-and-pausing.md)
 
 ```
 src/
   Reveal/, Stagger/, CountUp/,   component, stories and tests for each
-  SplitHeadline/
+  SplitHeadline/, LogoMarquee/
   internal/motion.ts             matchMedia conditions, ScrollTrigger setup, viewport helpers
   internal/use-scroll-reveal.ts  shared hook behind Reveal and Stagger
   internal/visually-hidden.ts    screen-reader-only style
@@ -147,6 +152,7 @@ GitHub Actions runs on every pull request and on pushes to `main`:
   - with JavaScript disabled, and when the app script fails to load, all content is readable;
   - after hydration, nothing that was painted on screen is hidden again, and the layout-shift score is 0;
   - mid-count, the accessibility tree only contains `CountUp`'s final values;
+  - `LogoMarquee` moves, stops with its pause button and on hover, stays still under reduced motion, shows every logo unclipped without JavaScript, and exposes only one list;
   - while split, `SplitHeadline` is one heading with its full text in the accessibility tree, and passes axe;
   - axe passes on the hydrated page and on the page without its script.
 
@@ -154,14 +160,15 @@ GitHub Actions runs on every pull request and on pushes to `main`:
 
 Budgets are set per component in [`.size-limit.js`](./.size-limit.js) and checked in CI. Sizes are minified and brotli-compressed, measured with `size-limit` on this repo's build. React, `gsap` and `@gsap/react` are peer dependencies, so they aren't counted except in the last row.
 
-| Import                                                      | Size     | Budget  |
-| ----------------------------------------------------------- | -------- | ------- |
-| `Reveal`                                                    | 772 B    | 900 B   |
-| `Stagger`                                                   | 784 B    | 900 B   |
-| `CountUp`                                                   | 1.09 kB  | 1.25 kB |
-| `SplitHeadline`                                             | 817 B    | 1 kB    |
-| All components                                              | 1.9 kB   | 2.2 kB  |
-| All components, with GSAP core, ScrollTrigger and SplitText | 44.51 kB | 50 kB   |
+| Import                                                      | Size    | Budget  |
+| ----------------------------------------------------------- | ------- | ------- |
+| `Reveal`                                                    | 772 B   | 900 B   |
+| `Stagger`                                                   | 784 B   | 900 B   |
+| `CountUp`                                                   | 1.09 kB | 1.25 kB |
+| `SplitHeadline`                                             | 817 B   | 1 kB    |
+| `LogoMarquee`                                               | 1.66 kB | 1.9 kB  |
+| All components                                              | 3.19 kB | 3.6 kB  |
+| All components, with GSAP core, ScrollTrigger and SplitText | 45.7 kB | 50 kB   |
 
 ## Roadmap
 
