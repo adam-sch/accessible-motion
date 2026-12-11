@@ -124,6 +124,9 @@ export function SplitHeadline({
             gsap.from(by === 'lines' ? self.lines : self.words, {
               yPercent: mask ? 100 : 40,
               opacity: mask ? 1 : 0,
+              // Write the starting state now, before the first paint, instead
+              // of GSAP's default of batching it to the end of the tick.
+              lazy: false,
               duration,
               delay,
               stagger: pieceStagger,
