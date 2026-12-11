@@ -2,24 +2,25 @@
 
 [![CI](https://github.com/adam-sch/accessible-motion/actions/workflows/ci.yml/badge.svg)](https://github.com/adam-sch/accessible-motion/actions/workflows/ci.yml)
 
-React components for the scroll animations marketing sites ask for, built on [GSAP](https://gsap.com), ScrollTrigger and SplitText. Every component renders readable HTML on the server, has a defined reduced-motion behavior, and cleans up after itself.
+React components for the scroll animations marketing sites ask for, built on [GSAP](https://gsap.com), ScrollTrigger, SplitText and DrawSVG. Every component renders readable HTML on the server, has a defined reduced-motion behavior, and cleans up after itself.
 
 ## Components
 
-| Component       | What it does                                                  | With `prefers-reduced-motion: reduce`                              |
-| --------------- | ------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `Reveal`        | Fades and slides content in when it scrolls into view.        | Content is shown in place. No movement, no fade, no ScrollTrigger. |
-| `Stagger`       | Animates its direct children in, one after another.           | Every child is shown in place.                                     |
-| `CountUp`       | Counts a statistic up to its value when it scrolls into view. | The final value is shown, with no counting.                        |
-| `SplitHeadline` | Animates a heading in, word by word or line by line.          | The heading is never split.                                        |
-| `LogoMarquee`   | A continuously scrolling strip of logos, with a pause button. | A static list of logos that wraps onto more rows.                  |
+| Component       | What it does                                                                           | With `prefers-reduced-motion: reduce`                              |
+| --------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `Reveal`        | Fades and slides content in when it scrolls into view.                                 | Content is shown in place. No movement, no fade, no ScrollTrigger. |
+| `Stagger`       | Animates its direct children in, one after another.                                    | Every child is shown in place.                                     |
+| `CountUp`       | Counts a statistic up to its value when it scrolls into view.                          | The final value is shown, with no counting.                        |
+| `SplitHeadline` | Animates a heading in, word by word or line by line.                                   | The heading is never split.                                        |
+| `LogoMarquee`   | A continuously scrolling strip of logos, with a pause button.                          | A static list of logos that wraps onto more rows.                  |
+| `DrawPath`      | Draws an SVG's strokes when it scrolls into view, once or tied to the scroll position. | The SVG is shown fully drawn.                                      |
 
 All of them share the same rules:
 
 - **Readable without JavaScript.** The server renders the final state. Starting styles are applied on the client, inside `useGSAP()`, so nothing stays hidden if a script fails to load.
 - **No flash on hydration.** Content that is already on screen when a component mounts is left as it is. Only content below the fold animates.
 - **Motion can be paused.** `LogoMarquee`, the only component that keeps moving, pauses on hover, on focus and off screen, and has a visible pause button (WCAG 2.2.2). Its copies are `aria-hidden` and `inert` ([ADR 0006](./docs/adr/0006-logo-marquee-layout-and-pausing.md)).
-- **No layout shift.** Only `transform` and `opacity` animate, and `CountUp` reserves the width of its widest text.
+- **No layout shift.** Only `transform` and `opacity` animate, plus stroke dashes in `DrawPath`, which repaint a stroke without moving anything. `CountUp` reserves the width of its widest text, and `LogoMarquee` picks its one-row layout in CSS before the page hydrates.
 - **Keyboard-safe.** If focus moves into content that hasn't animated in yet, the animation finishes immediately.
 - **Screen readers get the real text.** `CountUp`'s changing digits are `aria-hidden`; a visually hidden copy of the final text is read instead. `SplitHeadline` does the same with its split words or lines, and restores the original markup once it has animated ([ADR 0005](./docs/adr/0005-split-text-screen-reader-copy.md)).
 - **Live reduced-motion switching.** `gsap.matchMedia()` swaps between the full-motion and reduced-motion branches when the OS setting changes, without a reload.
@@ -76,6 +77,8 @@ The components are client components (`'use client'`) with serializable props, s
 
 `LogoMarquee` takes the logos as children (each becomes a list item) and a `label` for the list. It also takes `speed` (pixels per second, default `40`), `direction` (`'left'`, the default, or `'right'`), `gap` (a CSS length, default `'3rem'`), `pauseLabel` and `playLabel` (the button's accessible names, default `'Pause logos'` and `'Play logos'`) and `buttonClassName`.
 
+`DrawPath` renders an `<svg>` around the shapes you pass and takes any SVG attribute. Without a `title` it is decorative (`aria-hidden`, not focusable); with `title`, and optionally `description`, it is an image with that name and description. It also takes `selector` (the shapes to draw, default every path, line, polyline, polygon, rect, circle and ellipse), `duration` (default `1.5`), `delay`, `stagger`, `scrub` (draw with the scroll position instead of once), `threshold` and `initiallyVisible`.
+
 `CountUp` also takes `value`, `from` (default `0`), `decimals` (defaults to the decimals in `value`), `prefix`, `suffix`, `formatOptions` (passed to `Intl.NumberFormat`) and `locale` (default `'en-US'`, so the server and the browser format the number the same way).
 
 ## Architecture
@@ -111,7 +114,8 @@ Key decisions are recorded in [`docs/adr`](./docs/adr):
 ```
 src/
   Reveal/, Stagger/, CountUp/,   component, stories and tests for each
-  SplitHeadline/, LogoMarquee/
+  SplitHeadline/, LogoMarquee/,
+  DrawPath/
   internal/motion.ts             matchMedia conditions, ScrollTrigger setup, viewport helpers
   internal/use-scroll-reveal.ts  shared hook behind Reveal and Stagger
   internal/visually-hidden.ts    screen-reader-only style
@@ -153,6 +157,7 @@ GitHub Actions runs on every pull request and on pushes to `main`:
   - after hydration, nothing that was painted on screen is hidden again, and the layout-shift score is 0;
   - mid-count, the accessibility tree only contains `CountUp`'s final values;
   - `LogoMarquee` moves, stops with its pause button and on hover, stays still under reduced motion, shows every logo unclipped without JavaScript, and exposes only one list;
+  - `DrawPath`'s chart is an image with a name and description, draws in on scroll, and is fully drawn with reduced motion or without JavaScript;
   - while split, `SplitHeadline` is one heading with its full text in the accessibility tree, and passes axe;
   - axe passes on the hydrated page and on the page without its script.
 
@@ -160,15 +165,16 @@ GitHub Actions runs on every pull request and on pushes to `main`:
 
 Budgets are set per component in [`.size-limit.js`](./.size-limit.js) and checked in CI. Sizes are minified and brotli-compressed, measured with `size-limit` on this repo's build. React, `gsap` and `@gsap/react` are peer dependencies, so they aren't counted except in the last row.
 
-| Import                                                      | Size    | Budget  |
-| ----------------------------------------------------------- | ------- | ------- |
-| `Reveal`                                                    | 772 B   | 900 B   |
-| `Stagger`                                                   | 784 B   | 900 B   |
-| `CountUp`                                                   | 1.09 kB | 1.25 kB |
-| `SplitHeadline`                                             | 817 B   | 1 kB    |
-| `LogoMarquee`                                               | 1.66 kB | 1.9 kB  |
-| All components                                              | 3.19 kB | 3.6 kB  |
-| All components, with GSAP core, ScrollTrigger and SplitText | 45.7 kB | 50 kB   |
+| Import                                                               | Size     | Budget  |
+| -------------------------------------------------------------------- | -------- | ------- |
+| `Reveal`                                                             | 772 B    | 900 B   |
+| `Stagger`                                                            | 784 B    | 900 B   |
+| `CountUp`                                                            | 1.09 kB  | 1.25 kB |
+| `DrawPath`                                                           | 858 B    | 1 kB    |
+| `SplitHeadline`                                                      | 817 B    | 1 kB    |
+| `LogoMarquee`                                                        | 1.66 kB  | 1.9 kB  |
+| All components                                                       | 3.55 kB  | 4.1 kB  |
+| All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 47.52 kB | 52 kB   |
 
 ## Roadmap
 

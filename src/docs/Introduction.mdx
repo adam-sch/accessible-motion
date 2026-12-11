@@ -5,7 +5,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 # accessible-motion
 
 React components for the scroll animations marketing sites ask for, built on
-[GSAP](https://gsap.com) and ScrollTrigger.
+[GSAP](https://gsap.com), ScrollTrigger, SplitText and DrawSVG.
 
 Every component follows the same rules:
 
@@ -15,7 +15,10 @@ Every component follows the same rules:
 - **A defined reduced-motion behavior.** Each component uses `gsap.matchMedia()`
   to choose between a full-motion branch and a reduced-motion branch, and swaps
   between them when the operating system setting changes.
-- **No layout shift.** Only `transform` and `opacity` are animated.
+- **No layout shift.** Only `transform` and `opacity` are animated, plus stroke
+  dashes in `DrawPath`, which repaint a stroke without moving anything.
+- **Motion can be paused.** `LogoMarquee`, which keeps moving, pauses on hover,
+  on focus and off screen, and has a visible pause button.
 - **Cleaned up on unmount.** Animations and ScrollTriggers are created inside
   `useGSAP()` and reverted when the component unmounts.
 
