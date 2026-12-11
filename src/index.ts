@@ -1,6 +1,7 @@
 export { CountUp, type CountUpProps } from './CountUp/CountUp';
 export { DrawPath, type DrawPathProps } from './DrawPath/DrawPath';
 export { LogoMarquee, type LogoMarqueeProps } from './LogoMarquee/LogoMarquee';
+export { ParallaxMedia, type ParallaxMediaProps } from './ParallaxMedia/ParallaxMedia';
 export { Reveal, type RevealElement, type RevealProps } from './Reveal/Reveal';
 export {
   type SplitBy,
