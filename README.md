@@ -266,6 +266,10 @@ pnpm build:demo
 pnpm e2e
 ```
 
+## Hosting
+
+[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes Storybook at the root of the repository's GitHub Pages site, and the demo page at `/demo/`, after every push to `main`. It is skipped while the repository is private.
+
 ## Tests and CI
 
 GitHub Actions runs on every pull request and on pushes to `main`:
