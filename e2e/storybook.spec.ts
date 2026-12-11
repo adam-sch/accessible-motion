@@ -34,7 +34,10 @@ test.describe('with prefers-reduced-motion: reduce', () => {
       page,
     }) => {
       await openStory(page, story.id);
-      expect(await unfinishedElements(page, '#storybook-root')).toEqual([]);
+      // Wait for the story's play function, which may highlight or focus
+      // things on purpose. Nothing scroll-triggered can play before the
+      // page scrolls, so content left hidden below the fold still fails.
+      await expect.poll(() => unfinishedElements(page, '#storybook-root')).toEqual([]);
 
       await scrollThroughPage(page);
       expect(await unfinishedElements(page, '#storybook-root')).toEqual([]);

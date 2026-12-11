@@ -1,6 +1,7 @@
 import {
   CountUp,
   DrawPath,
+  InteractiveDiagram,
   LogoMarquee,
   ParallaxMedia,
   PinnedSteps,
@@ -10,6 +11,7 @@ import {
 } from 'accessible-motion';
 import { useEffect } from 'react';
 
+import { SAMPLE_REGIONS, SAMPLE_VIEWBOX, SampleConnectors } from '../../test/sample-diagram';
 import { SAMPLE_COMPANIES, SampleLogo } from '../../test/sample-logos';
 import { SAMPLE_IMAGE, SAMPLE_IMAGE_ALT } from '../../test/sample-media';
 import { SAMPLE_STEPS } from '../../test/sample-steps';
@@ -143,6 +145,19 @@ export function App() {
         <section className="how" aria-labelledby="how-title">
           <h2 id="how-title">From spreadsheet to app in three steps</h2>
           <PinnedSteps data-testid="steps" steps={SAMPLE_STEPS} />
+        </section>
+
+        <section className="architecture" aria-labelledby="architecture-title">
+          <h2 id="architecture-title">Where your data goes</h2>
+          <InteractiveDiagram
+            data-testid="diagram"
+            className="diagram"
+            title="How a form submission travels, sample architecture"
+            viewBox={SAMPLE_VIEWBOX}
+            regions={SAMPLE_REGIONS}
+          >
+            <SampleConnectors />
+          </InteractiveDiagram>
         </section>
 
         <section className="story" aria-labelledby="story-title">
