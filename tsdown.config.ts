@@ -12,6 +12,11 @@ export default defineConfig({
   dts: true,
   sourcemap: true,
   publint: true,
+  checks: {
+    // Unbundled output keeps each module's own 'use client' directive at the
+    // top of its file, which is what React Server Components need.
+    moduleLevelDirective: false,
+  },
   deps: {
     // Nothing from node_modules is bundled: React and GSAP are peer
     // dependencies, so the app and the library share one copy of each.

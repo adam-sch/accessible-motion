@@ -1,0 +1,22 @@
+// Bundle-size budgets, checked in CI after `pnpm build`.
+//
+// Per-component checks measure this library's own code (minified + brotli).
+// React, gsap and @gsap/react are peer dependencies, so size-limit leaves
+// them out. The last check adds GSAP back in, to show what a site that
+// doesn't use GSAP yet would ship.
+
+/** Keeps React external but bundles GSAP and its React hook. */
+const withGsap = (config) => ({ ...config, external: /^(react|react-dom)($|\/)/ });
+
+export default [
+  { name: 'Reveal', path: 'dist/index.js', import: '{ Reveal }', limit: '900 B' },
+  { name: 'Stagger', path: 'dist/index.js', import: '{ Stagger }', limit: '900 B' },
+  { name: 'All components', path: 'dist/index.js', import: '*', limit: '1.1 kB' },
+  {
+    name: 'All components, with GSAP and ScrollTrigger',
+    path: 'dist/index.js',
+    import: '*',
+    modifyRolldownConfig: withGsap,
+    limit: '45 kB',
+  },
+];

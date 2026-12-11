@@ -19,3 +19,4 @@ test-results/
 
 # Built end-to-end fixture
 fixtures/.ssr/
+.vitest/
