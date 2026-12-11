@@ -13,6 +13,7 @@ import {
   triggerStart,
 } from '../internal/motion';
 import type { InitiallyVisible } from '../internal/use-scroll-reveal';
+import { visuallyHidden } from '../internal/visually-hidden';
 import { countDecimals, createFormatter } from './format';
 
 export interface CountUpProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
@@ -51,19 +52,6 @@ export interface CountUpProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'chi
    */
   initiallyVisible?: InitiallyVisible;
 }
-
-/** Hidden visually, still read by screen readers. */
-const visuallyHidden: CSSProperties = {
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  margin: -1,
-  padding: 0,
-  overflow: 'hidden',
-  clipPath: 'inset(50%)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
 
 /** Overlaps its children in one grid cell, so the cell is as wide as the widest one. */
 const stack: CSSProperties = { display: 'inline-grid', fontVariantNumeric: 'tabular-nums' };

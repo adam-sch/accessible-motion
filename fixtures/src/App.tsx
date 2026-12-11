@@ -1,5 +1,7 @@
-import { CountUp, Reveal, Stagger } from 'accessible-motion';
+import { CountUp, DrawPath, LogoMarquee, Reveal, SplitHeadline, Stagger } from 'accessible-motion';
 import { useEffect } from 'react';
+
+import { SAMPLE_COMPANIES, SampleLogo } from '../../test/sample-logos';
 
 // Sample content for a fictional company. None of these names, figures or
 // quotes describe a real product.
@@ -59,6 +61,16 @@ export function App() {
           </Reveal>
         </section>
 
+        <section className="customers" aria-labelledby="customers-title">
+          <h2 id="customers-title">Teams building on Acme Cloud</h2>
+          <p className="sample-note">Placeholder logos, not real companies.</p>
+          <LogoMarquee label="Teams building on Acme Cloud" data-testid="logos">
+            {SAMPLE_COMPANIES.map((name) => (
+              <SampleLogo key={name} name={name} />
+            ))}
+          </LogoMarquee>
+        </section>
+
         <section className="features" aria-labelledby="features-title">
           <h2 id="features-title">Everything a platform team asks for</h2>
           <Stagger as="ul" className="feature-grid" data-testid="features">
@@ -96,9 +108,26 @@ export function App() {
           </dl>
         </section>
 
+        <section className="growth" aria-labelledby="growth-title">
+          <h2 id="growth-title">Usage grows with the team</h2>
+          <p className="sample-note">Sample data for a fictional company.</p>
+          <DrawPath
+            data-testid="growth-chart"
+            className="growth-chart"
+            viewBox="0 0 400 200"
+            title="Weekly active builders, sample data"
+            description="Weekly active builders rise steadily from about 20 in January to about 60 in June."
+          >
+            <path className="growth-axis" d="M40 10 V170 H390" />
+            <path className="growth-line" d="M40 150 L110 140 L180 120 L250 90 L320 60 L390 30" />
+          </DrawPath>
+        </section>
+
         <section className="story" aria-labelledby="story-title">
+          <SplitHeadline id="story-title" data-testid="story-title">
+            Built for the second year, not just the first week
+          </SplitHeadline>
           <Reveal>
-            <h2 id="story-title">Built for the second year, not just the first week</h2>
             <p>
               Tools that start as a spreadsheet tend to end up running a business process. Acme
               Cloud keeps versions of every form and workflow, so changing one never breaks the
