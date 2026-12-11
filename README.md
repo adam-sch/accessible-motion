@@ -19,6 +19,70 @@ React components for the scroll animations marketing sites ask for, built on [GS
 | `InteractiveDiagram` | An SVG diagram whose regions highlight their details on hover, focus or press.         | Highlighting is instant.                                           |
 | `LottiePlayer`       | Plays a Lottie animation while it is on screen, with a play and pause button.          | A still frame. It plays only when the play button is pressed.      |
 
+## Previews
+
+Recorded from the [demo page](#demo-page) with `pnpm gifs`. Each one plays three times and stops on its final state. With reduced motion turned on, your browser shows a still image of that final state instead.
+
+<table>
+<tr>
+<td width="50%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/split-headline-and-stagger.png">
+  <img src="docs/media/split-headline-and-stagger.gif" alt="A heading animates in word by word, then six feature cards fade up one after another.">
+</picture>
+<br><strong>SplitHeadline and Stagger</strong>
+</td>
+<td width="50%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/logo-marquee.png">
+  <img src="docs/media/logo-marquee.gif" alt="A row of placeholder company wordmarks scrolls slowly to the left, with a round pause button at its right end.">
+</picture>
+<br><strong>LogoMarquee</strong>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/parallax-media.png">
+  <img src="docs/media/parallax-media.gif" alt="As the page scrolls, an illustration of hills under an orange sun drifts slightly within its fixed frame.">
+</picture>
+<br><strong>ParallaxMedia</strong>
+</td>
+<td width="50%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/pinned-steps.png">
+  <img src="docs/media/pinned-steps.gif" alt="Three onboarding steps scroll past on the left while a panel on the right stays in place and crossfades to each step's screen.">
+</picture>
+<br><strong>PinnedSteps</strong>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/count-up-and-draw-path.png">
+  <img src="docs/media/count-up-and-draw-path.gif" alt="Three statistics count up to their values, and a line chart draws itself from left to right.">
+</picture>
+<br><strong>CountUp and DrawPath</strong>
+</td>
+<td width="50%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/interactive-diagram.png">
+  <img src="docs/media/interactive-diagram.gif" alt="The pointer moves across four boxes in a diagram; each one highlights in turn, with its entry in the details list below.">
+</picture>
+<br><strong>InteractiveDiagram</strong>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/lottie-player.png">
+  <img src="docs/media/lottie-player.gif" alt="A green status light pulses, with a play and pause button in the corner of its frame.">
+</picture>
+<br><strong>LottiePlayer</strong>
+</td>
+</tr>
+</table>
+
 All of them share the same rules:
 
 - **Readable without JavaScript.** The server renders the final state. Starting styles are applied on the client, inside `useGSAP()`, so nothing stays hidden if a script fails to load.
@@ -125,6 +189,7 @@ It takes `src` (a `.lottie` or Lottie JSON URL) or `data` (Lottie JSON; keep it 
 pnpm demo         # builds the library, then runs the demo on http://localhost:3100
 pnpm build:demo   # static export in demo/out
 pnpm demo:budget  # checks the page's JavaScript budget
+pnpm gifs         # records the previews above from the built demo page (run pnpm build:demo first)
 ```
 
 The budget covers every script file the built page loads before any interaction, brotli-compressed: 201.57 kB against a budget of 215 kB, almost all of it React, Next.js and GSAP. The Lottie player's 21.66 kB chunk loads later, once its animation is near the viewport, so it isn't counted. Playwright checks the built page too: axe after hydration, no console errors, nothing left mid-animation after scrolling through, every element final under reduced motion, readable text without JavaScript, and no `.wasm` request until the animation is near.
