@@ -39,6 +39,8 @@ async function installProbes(page: Page) {
     const seenVisible = new WeakSet<Element>();
     const sample = () => {
       for (const el of document.querySelectorAll('main *')) {
+        // PinnedSteps crossfades its media as the steps scroll past, on purpose.
+        if (el.closest('[data-am-step-media]')) continue;
         const { top, bottom } = el.getBoundingClientRect();
         if (bottom <= 0 || top >= window.innerHeight) continue;
         const { opacity } = getComputedStyle(el);
@@ -262,6 +264,92 @@ test.describe('server-rendered fixture page', () => {
         expect((inner?.y ?? 0) + (inner?.height ?? 0)).toBeGreaterThanOrEqual(
           (outer?.y ?? 0) + (outer?.height ?? 0),
         );
+      });
+    });
+  });
+
+  test.describe('pinned steps', () => {
+    const steps = (page: Page) => page.getByTestId('steps');
+    const opacities = (page: Page) =>
+      steps(page)
+        .locator('[data-am-step-media]')
+        .evaluateAll((media) => media.map((m) => getComputedStyle(m).opacity));
+    const scrollToStep = (page: Page, index: number) =>
+      steps(page)
+        .locator('[data-am-step-text]')
+        .nth(index)
+        .evaluate((el) => {
+          el.scrollIntoView({ block: 'center' });
+        });
+
+    const order = `
+      - heading "Connect a data source" [level=3]
+      - paragraph: Point Acme Cloud at a database or a spreadsheet. Nothing is copied until you say so.
+      - figure "Data source settings"
+      - heading "Build a form" [level=3]
+      - paragraph: Drag fields onto a form. Each one maps to a column, with validation you can read.
+      - figure "Form builder"
+      - heading "Share it with your team" [level=3]
+      - paragraph: Publish the form to a group. Everyone signs in with the accounts they already have.
+      - figure "Sharing settings"
+    `;
+
+    /** Each step's media sits below its own text, fully visible. */
+    async function expectInline(page: Page) {
+      const texts = await steps(page).locator('[data-am-step-text]').all();
+      const media = await steps(page).locator('[data-am-step-media]').all();
+      for (const [index, text] of texts.entries()) {
+        const textBox = await text.boundingBox();
+        const mediaBox = await media[index]?.boundingBox();
+        expect(mediaBox?.y).toBeGreaterThan((textBox?.y ?? 0) + (textBox?.height ?? 0));
+        await expect(media[index] ?? text).toHaveCSS('opacity', '1');
+      }
+    }
+
+    test.describe('with full motion', () => {
+      test.use({ reducedMotion: 'no-preference' });
+
+      test('reads in order, and shows the media of the current step', async ({ page }) => {
+        await openHydrated(page);
+        await expect(steps(page)).toMatchAriaSnapshot(order);
+
+        for (const [index, expected] of [
+          ['1', '0', '0'],
+          ['0', '1', '0'],
+          ['0', '0', '1'],
+        ].entries()) {
+          await scrollToStep(page, index);
+          await expect.poll(() => opacities(page)).toEqual(expected);
+        }
+      });
+
+      test('scrolls natively: the page moves exactly as far as the wheel says', async ({
+        page,
+      }) => {
+        await openHydrated(page);
+        await scrollToStep(page, 0);
+        const before = await page.evaluate(() => window.scrollY);
+        await page.mouse.wheel(0, 300);
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before + 300);
+      });
+    });
+
+    test.describe('with prefers-reduced-motion: reduce', () => {
+      test.use({ reducedMotion: 'reduce' });
+
+      test('puts each step’s media under its text', async ({ page }) => {
+        await openHydrated(page);
+        await expectInline(page);
+      });
+    });
+
+    test.describe('with JavaScript disabled', () => {
+      test.use({ javaScriptEnabled: false });
+
+      test('reads in order, with each step’s media under its text', async ({ page }) => {
+        await page.goto(FIXTURE_URL);
+        await expect(steps(page)).toMatchAriaSnapshot(order);
+        await expectInline(page);
       });
     });
   });

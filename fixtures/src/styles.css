@@ -196,3 +196,13 @@ main > section.band {
   stroke: var(--accent);
   stroke-width: 4;
 }
+
+.step-panel {
+  display: grid;
+  place-items: end start;
+  aspect-ratio: 4 / 3;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  color: var(--heading);
+  font-weight: 600;
+}
