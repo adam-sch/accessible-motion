@@ -20,5 +20,6 @@ All notable changes to this project are documented here. The format is based on 
 - Server-rendered final states, with no flash on hydration for content already on screen.
 - Storybook with the a11y addon, interaction tests, and Playwright tests for reduced motion, JavaScript disabled, hydration and layout shift.
 - Accessibility notes (`docs/accessibility.md`, also in Storybook): reduced-motion and no-JavaScript behavior per component, and the WCAG 2.2 criteria each one handles.
+- README previews: a GIF of each component recorded from the demo page, with a still image for readers who prefer reduced motion.
 - Per-component bundle-size budgets with `size-limit`.
 - A Next.js demo page for the fictional Acme Cloud, built as a static export from the library's output, with a JavaScript budget and Playwright checks.
