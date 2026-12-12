@@ -10,10 +10,10 @@ import {
   useId,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react';
 
 import { MOTION_CONDITIONS, type MotionConditions } from '../internal/motion';
+import { useHydrated } from '../internal/use-hydrated';
 
 export interface DiagramRegion {
   /** A unique, stable id for the region. */
@@ -57,20 +57,6 @@ const STYLES = `
 }
 :where([data-am-diagram-details]) { margin: 0; padding: 0; list-style: none; }
 `;
-
-const subscribeToNothing = () => () => undefined;
-
-/**
- * `false` on the server and during hydration, `true` once the component has
- * hydrated. Regions only become buttons once there is script to handle them.
- */
-function useHydrated(): boolean {
-  return useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
-    () => false,
-  );
-}
 
 /**
  * An SVG diagram whose regions show their details on hover, on focus, and

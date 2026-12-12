@@ -233,3 +233,8 @@ main > section.band {
   border-left-color: var(--highlight);
   background: var(--band);
 }
+
+.lottie {
+  width: min(16rem, 100%);
+  margin-block-start: 1.5rem;
+}

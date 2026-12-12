@@ -26,6 +26,23 @@ export default [
   { name: 'PinnedSteps', path: 'dist/index.js', import: '{ PinnedSteps }', limit: '1.25 kB' },
   { name: 'SplitHeadline', path: 'dist/index.js', import: '{ SplitHeadline }', limit: '1 kB' },
   { name: 'All components', path: 'dist/index.js', import: '*', limit: '5.7 kB' },
+  // LottiePlayer has its own entry point. Without its peer dependency, this
+  // is what loads with the page; the dotLottie player loads later, once an
+  // animation nears the viewport (measured below).
+  {
+    name: 'LottiePlayer',
+    path: 'dist/lottie.js',
+    import: '{ LottiePlayer }',
+    ignore: ['@lottiefiles/dotlottie-react'],
+    limit: '1.7 kB',
+  },
+  {
+    name: 'The dotLottie player script, loaded on demand (its WebAssembly renderer is separate)',
+    path: 'node_modules/@lottiefiles/dotlottie-react/dist/index.js',
+    import: '{ DotLottieReact, setWasmUrl }',
+    modifyRolldownConfig: withGsap,
+    limit: '24 kB',
+  },
   {
     name: 'All components, with GSAP and the plugins they use',
     path: 'dist/index.js',

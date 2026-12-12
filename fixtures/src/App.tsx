@@ -9,8 +9,10 @@ import {
   SplitHeadline,
   Stagger,
 } from 'accessible-motion';
+import { LottiePlayer } from 'accessible-motion/lottie';
 import { useEffect } from 'react';
 
+import { SAMPLE_ANIMATION, SAMPLE_POSTER } from '../../test/sample-animation';
 import { SAMPLE_REGIONS, SAMPLE_VIEWBOX, SampleConnectors } from '../../test/sample-diagram';
 import { SAMPLE_COMPANIES, SampleLogo } from '../../test/sample-logos';
 import { SAMPLE_IMAGE, SAMPLE_IMAGE_ALT } from '../../test/sample-media';
@@ -158,6 +160,18 @@ export function App() {
           >
             <SampleConnectors />
           </InteractiveDiagram>
+        </section>
+
+        <section className="status" aria-labelledby="status-title">
+          <h2 id="status-title">Status at a glance</h2>
+          <p>A light on every app's card shows whether its last deploy is still running.</p>
+          <LottiePlayer
+            data-testid="lottie"
+            className="lottie"
+            data={SAMPLE_ANIMATION}
+            alt="An orange status light rising and falling while a deploy runs"
+            poster={<img src={SAMPLE_POSTER} alt="" />}
+          />
         </section>
 
         <section className="story" aria-labelledby="story-title">

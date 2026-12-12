@@ -5,7 +5,8 @@ import { Meta } from '@storybook/addon-docs/blocks';
 # accessible-motion
 
 React components for the scroll animations marketing sites ask for, built on
-[GSAP](https://gsap.com), ScrollTrigger, SplitText and DrawSVG.
+[GSAP](https://gsap.com), ScrollTrigger, SplitText and DrawSVG, plus a Lottie
+player built on LottieFiles' dotLottie player.
 
 Every component follows the same rules:
 
@@ -19,8 +20,8 @@ Every component follows the same rules:
   dashes in `DrawPath`, which repaint a stroke without moving anything.
 - **No scroll-jacking.** The page always scrolls natively. `PinnedSteps` uses CSS
   `position: sticky`, not a pinned or snapped ScrollTrigger.
-- **Motion can be paused.** `LogoMarquee`, which keeps moving, pauses on hover,
-  on focus and off screen, and has a visible pause button.
+- **Motion can be paused.** `LogoMarquee` and `LottiePlayer`, which keep moving,
+  pause off screen and have a visible pause button.
 - **Cleaned up on unmount.** Animations and ScrollTriggers are created inside
   `useGSAP()` and reverted when the component unmounts.
 
