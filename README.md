@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/adam-sch/accessible-motion/actions/workflows/ci.yml/badge.svg)](https://github.com/adam-sch/accessible-motion/actions/workflows/ci.yml)
 
+**[Storybook](https://adam-sch.github.io/accessible-motion/)** · **[Demo page](https://adam-sch.github.io/accessible-motion/demo/)** · **[Accessibility notes](./docs/accessibility.md)**
+
 React components for the scroll animations marketing sites ask for, built on [GSAP](https://gsap.com), ScrollTrigger, SplitText and DrawSVG, plus a Lottie player built on LottieFiles' dotLottie player. Every component renders readable HTML on the server, has a defined reduced-motion behavior, and cleans up after itself.
 
 ## Components
@@ -98,7 +100,7 @@ The [accessibility notes](./docs/accessibility.md) list what each component does
 
 ## Usage
 
-> The package isn't published to npm yet. To try it, clone the repo and run Storybook (see [Running locally](#running-locally)).
+> The package isn't published to npm yet. To try it, browse the [Storybook](https://adam-sch.github.io/accessible-motion/), or clone the repo and run it locally (see [Running locally](#running-locally)).
 
 Peer dependencies: `react` 19, `gsap` 3.13 or later, and `@gsap/react` 2.1.2 or later. GSAP and all of its plugins are free, including for commercial use, under GSAP's own [standard license](https://gsap.com/community/standard-license/).
 
@@ -268,7 +270,7 @@ pnpm e2e
 
 ## Hosting
 
-[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes Storybook at the root of the repository's GitHub Pages site, and the demo page at `/demo/`, after every push to `main`. It is skipped while the repository is private.
+[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes Storybook at the root of the repository's GitHub Pages site, and the demo page at `/demo/`, after every push to `main`: [Storybook](https://adam-sch.github.io/accessible-motion/) and the [demo page](https://adam-sch.github.io/accessible-motion/demo/). It is skipped while the repository is private.
 
 ## Tests and CI
 
