@@ -20,3 +20,4 @@ All notable changes to this project are documented here. The format is based on 
 - Server-rendered final states, with no flash on hydration for content already on screen.
 - Storybook with the a11y addon, interaction tests, and Playwright tests for reduced motion, JavaScript disabled, hydration and layout shift.
 - Per-component bundle-size budgets with `size-limit`.
+- A Next.js demo page for the fictional Acme Cloud, built as a static export from the library's output, with a JavaScript budget and Playwright checks.

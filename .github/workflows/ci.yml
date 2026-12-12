@@ -24,11 +24,16 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Build first: the demo page imports the library's build output.
+      - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm format:check
-      - run: pnpm build
       - run: pnpm size
+      # The Next.js demo page, built from the library's output, and its
+      # JavaScript budget.
+      - run: pnpm --filter accessible-motion-demo build
+      - run: pnpm demo:budget
 
   test:
     name: Unit and Storybook tests
@@ -59,6 +64,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build-storybook
       - run: pnpm build:fixture
+      - run: pnpm build:demo
       - run: pnpm e2e
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
