@@ -21,5 +21,6 @@ All notable changes to this project are documented here. The format is based on 
 - Storybook with the a11y addon, interaction tests, and Playwright tests for reduced motion, JavaScript disabled, hydration and layout shift.
 - Accessibility notes (`docs/accessibility.md`, also in Storybook): reduced-motion and no-JavaScript behavior per component, and the WCAG 2.2 criteria each one handles.
 - README previews: a GIF of each component recorded from the demo page, with a still image for readers who prefer reduced motion.
+- A GitHub Pages workflow that publishes Storybook and the demo page once the repository is public.
 - Per-component bundle-size budgets with `size-limit`.
 - A Next.js demo page for the fictional Acme Cloud, built as a static export from the library's output, with a JavaScript budget and Playwright checks.
