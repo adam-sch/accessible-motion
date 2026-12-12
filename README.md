@@ -179,7 +179,7 @@ export function DeployStatus() {
 }
 ```
 
-It takes `src` (a `.lottie` or Lottie JSON URL) or `data` (Lottie JSON; keep it stable, because a new value loads it again), and `alt`, the text alternative on an element with `role="img"` (`''` hides a decorative animation). It also takes `aspectRatio` (default `'1 / 1'`), `autoplay` (default `true`), `loop` (default `true`), `speed`, `staticFrame` (the frame shown with reduced motion or before it plays: a number, `'first'` or `'last'`, the default), `poster` (shown until it loads and without JavaScript), `controls` (default `true`), `pauseLabel`, `playLabel` and `buttonClassName`. It plays only while it is on screen, and once paused with the button it stays paused. The player's script (21.66 kB) loads only when the animation is about one screen away ([ADR 0009](./docs/adr/0009-lottie-player-entry-point-and-loading.md)).
+It takes `src` (a `.lottie` or Lottie JSON URL) or `data` (Lottie JSON; keep it stable, because a new value loads it again), and `alt`, the text alternative on an element with `role="img"` (`''` hides a decorative animation). It also takes `aspectRatio` (default `'1 / 1'`), `autoplay` (default `true`), `loop` (default `true`), `speed`, `staticFrame` (the frame shown with reduced motion or before it plays: a number, `'first'` or `'last'`, the default), `poster` (shown until it loads and without JavaScript), `controls` (default `true`; turn it off only for a non-looping animation of five seconds or less, or with your own controls, so it can always be paused), `pauseLabel`, `playLabel` and `buttonClassName`. It plays only while it is on screen, and once paused with the button it stays paused. The player's script (21.66 kB) loads only when the animation is about one screen away ([ADR 0009](./docs/adr/0009-lottie-player-entry-point-and-loading.md)).
 
 ## Demo page
 
@@ -310,13 +310,17 @@ Budgets are set per component in [`.size-limit.js`](./.size-limit.js) and checke
 | The dotLottie player script, loaded on demand                        | 21.66 kB | 24 kB   |
 | All components, with GSAP core, ScrollTrigger, SplitText and DrawSVG | 48.95 kB | 52 kB   |
 
-## Roadmap
+## Status
 
-- [#1 Phase 1](https://github.com/adam-sch/accessible-motion/issues/1): library scaffold, Storybook, CI, and `Reveal`, `Stagger` and `CountUp`
-- [#2 Phase 2](https://github.com/adam-sch/accessible-motion/issues/2): `SplitHeadline`, `LogoMarquee` and `DrawPath`
-- [#3 Phase 3](https://github.com/adam-sch/accessible-motion/issues/3): `PinnedSteps`, `ParallaxMedia` and `InteractiveDiagram`
-- [#4 Phase 4](https://github.com/adam-sch/accessible-motion/issues/4): `LottiePlayer` and a demo landing page
-- [#5 Phase 5](https://github.com/adam-sch/accessible-motion/issues/5): deployed Storybook and accessibility notes
+All five planned phases are done:
+
+- [#1](https://github.com/adam-sch/accessible-motion/issues/1): library scaffold, Storybook, CI, and `Reveal`, `Stagger` and `CountUp`
+- [#2](https://github.com/adam-sch/accessible-motion/issues/2): `SplitHeadline`, `LogoMarquee` and `DrawPath`
+- [#3](https://github.com/adam-sch/accessible-motion/issues/3): `PinnedSteps`, `ParallaxMedia` and `InteractiveDiagram`
+- [#4](https://github.com/adam-sch/accessible-motion/issues/4): `LottiePlayer` and the demo page
+- [#5](https://github.com/adam-sch/accessible-motion/issues/5): the GitHub Pages workflow, README previews and accessibility notes
+
+The package isn't published to npm.
 
 ## License
 

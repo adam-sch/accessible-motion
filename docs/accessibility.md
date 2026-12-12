@@ -44,7 +44,7 @@ Controls that need script (the `LogoMarquee` and `LottiePlayer` buttons, and the
 This criterion applies to motion that starts on its own, lasts more than five seconds, and runs alongside other content.
 
 - **`LogoMarquee`** moves until stopped. It has a visible pause button, and the button's choice sticks. It also pauses while the pointer is over it, while anything inside it has focus, and while it is off screen.
-- **`LottiePlayer`** loops by default. It has a visible play and pause button, and the button's choice sticks. It also pauses while it is off screen.
+- **`LottiePlayer`** loops by default. It has a visible play and pause button, and the button's choice sticks. It also pauses while it is off screen. If you set `controls={false}`, the animation has no pause control: do that only with `loop={false}` for an animation of five seconds or less, or with controls of your own.
 - **`Reveal`, `Stagger`, `SplitHeadline`, `CountUp` and `DrawPath`** (when not scrubbed) run once and finish in well under five seconds.
 - **`ParallaxMedia`, `PinnedSteps` and scrubbed `DrawPath`** move only while the page is scrolled, by the amount it is scrolled. Nothing moves on its own.
 

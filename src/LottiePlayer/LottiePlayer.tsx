@@ -55,7 +55,12 @@ export interface LottiePlayerProps extends Omit<HTMLAttributes<HTMLDivElement>, 
    * text alternative.
    */
   poster?: ReactNode;
-  /** Show the play and pause button. Defaults to `true`. */
+  /**
+   * Show the play and pause button. Defaults to `true`. Without it, a looping
+   * animation that plays on its own has no way to be paused (WCAG 2.2.2), so
+   * turn it off only with `loop={false}` for an animation of five seconds or
+   * less, or with your own controls.
+   */
   controls?: boolean;
   /** Accessible name of the button while it plays. Defaults to `'Pause animation'`. */
   pauseLabel?: string;
