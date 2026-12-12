@@ -30,6 +30,8 @@ All of them share the same rules:
 - **Live reduced-motion switching.** `gsap.matchMedia()` (or, in `LottiePlayer`, `window.matchMedia()`) swaps between the full-motion and reduced-motion branches when the OS setting changes, without a reload.
 - **Cleaned up on unmount.** Tweens, ScrollTriggers and media-query listeners are reverted by `useGSAP()`.
 
+The [accessibility notes](./docs/accessibility.md) list what each component does with reduced motion and without JavaScript, and the WCAG 2.2 criteria it handles.
+
 ## Usage
 
 > The package isn't published to npm yet. To try it, clone the repo and run Storybook (see [Running locally](#running-locally)).
